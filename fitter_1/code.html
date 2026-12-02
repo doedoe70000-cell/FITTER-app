@@ -165,21 +165,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Top Editorial Navigation (Shell Parity) -->
   <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-      <a href="../landing-studio/LandingStudio.html" class="flex items-baseline gap-gutter-sm">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+      <a href="../fitter_ai_1/code.html" class="flex items-baseline gap-gutter-sm" aria-label="FITTER 홈으로 이동">
         <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">FITTER</span>
         <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">AI STYLIST</span>
       </a>
 
-      <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-gutter-xl">
+      <nav id="primary-navigation" aria-label="주요 메뉴" class="hidden md:flex items-center gap-gutter-xl">
         <a href="#input-studio" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary transition-colors duration-state-change ease-state-change">AI STUDIO</a>
-        <a href="../landing-studio/LandingStudio.html#lookbook" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">CURATED LOOKS</a>
-        <a href="../landing-studio/LandingStudio.html#shoppable" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">SHOP ITEMS</a>
+        <a href="#recommendation-section" data-nav-action="curated-looks" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">CURATED LOOKS</a>
+        <a href="#recommendation-section" data-nav-action="shop-items" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">SHOP ITEMS</a>
+        <a href="../fitter_2/code.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">STYLEBOOK</a>
       </nav>
 
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
         <button id="btn-load-sample" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
           <span data-design-text-token="label-sm" class="font-label text-label-sm">샘플 체형 불러오기</span>
+        </button>
+        <button id="btn-reset-form" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">초기화</span>
         </button>
       </div>
     </div>
@@ -190,7 +194,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Page Header & Back Link -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
-        <a href="../landing-studio/LandingStudio.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-primary w-fit">
+        <a href="../fitter_ai_1/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-primary w-fit">
           <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
           <span data-design-text-token="label-sm">홈으로 돌아가기</span>
         </a>
@@ -210,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <!-- Main 2-Column Input Form -->
-    <form id="body-input-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <form id="body-input-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
       <!-- Left Column (5 cols): Photo Upload & Shooting Guide -->
       <section aria-label="사진 업로드" class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
@@ -233,6 +237,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <input id="full-photo-input" type="file" accept="image/*" class="sr-only">
         </label>
+        <p id="photo-upload-feedback" class="font-label text-label-sm text-light-on-surface-variant" role="status" aria-live="polite">
+          전신 사진을 업로드하거나 ‘샘플 사진 사용’을 선택해 주세요.
+        </p>
 
         <!-- Photo Guidelines -->
         <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-sm">
@@ -335,6 +342,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
             </div>
           </div>
+
+          <div class="flex flex-col gap-gutter-md rounded-md bg-light-surface-container-low p-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">나만의 스타일 디테일</span>
+              <p class="font-body text-body-md text-light-on-surface-variant">원하는 무드와 컬러, 작은 요청을 더하면 이미지 생성 프롬프트에 반영돼요.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" for="style-mood">
+                스타일 무드
+                <select id="style-mood" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                  <option value="미니멀하고 정돈된">미니멀하고 정돈된</option>
+                  <option value="클래식하고 단정한">클래식하고 단정한</option>
+                  <option value="편안한 스트리트">편안한 스트리트</option>
+                  <option value="부드럽고 로맨틱한">부드럽고 로맨틱한</option>
+                  <option value="선명하고 대담한">선명하고 대담한</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" for="style-color">
+                선호 색상 톤
+                <select id="style-color" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                  <option value="웜 뉴트럴">웜 뉴트럴</option>
+                  <option value="쿨 모노톤">쿨 모노톤</option>
+                  <option value="어스 톤">어스 톤</option>
+                  <option value="파스텔 포인트">파스텔 포인트</option>
+                  <option value="선명한 원색 포인트">선명한 원색 포인트</option>
+                  <option value="자유 색상">직접 요청에 맡기기</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" for="style-details">
+              추가 요청
+              <input id="style-details" type="text" maxlength="180" autocomplete="off" placeholder="예: 로고 없이, 가벼운 소재, 올리브색 포인트" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            </label>
+            <p id="style-details-count" class="text-right font-mono text-mono-sm text-light-on-surface-variant" aria-live="polite">0 / 180</p>
+          </div>
         </div>
 
         <!-- Step 4: Budget & Submit -->
@@ -357,20 +399,134 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="pt-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
               <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">lock</span>
-              <span data-design-text-token="body-md" class="font-body text-body-md">사진은 암호화 처리되며 분석 직후 자동 삭제됩니다</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">업로드한 사진과 입력값은 분석 요청 시 Gemini API로 전송됩니다. 이미지 합성은 별도 기능입니다.</span>
             </div>
 
             <!-- COMPONENT: button-with-icon -->
             <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">START AI STYLING</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI 체형 분석 및 코디 추천</span>
             </button>
           </div>
         </div>
 
       </section>
     </form>
+
+    <section id="recommendation-section" aria-labelledby="recommendation-title" class="hidden flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="recommendation-title" class="font-headline text-headline-md text-light-on-surface">나를 위한 추천 코디</h2>
+          <p id="recommendation-summary" class="font-body text-body-md text-light-on-surface-variant" aria-live="polite"></p>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm">
+          <p id="recommendation-feedback" class="font-label text-label-sm text-light-primary" role="status" aria-live="polite"></p>
+          <button id="btn-edit-measurements" type="button" class="hidden rounded-full border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">체형 정보 수정</button>
+        </div>
+      </div>
+      <section aria-label="체형 분석 요약" class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg">
+        <div class="mb-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">BODY ANALYSIS · 사진 및 입력 정보 기준</span>
+          <p id="analysis-method-note" class="whitespace-pre-line leading-relaxed font-body text-body-md text-light-on-surface-variant" role="status" aria-live="polite"></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <p class="whitespace-pre-line leading-relaxed font-body text-body-md text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">체형 타입 제안</span><br><span id="analysis-body-shape"></span></p>
+          <p class="whitespace-pre-line leading-relaxed font-body text-body-md text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">상·하체 비율 관찰</span><br><span id="analysis-proportion"></span></p>
+          <p class="whitespace-pre-line leading-relaxed font-body text-body-md text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">실루엣·소재·기장 가이드</span><br><span id="analysis-silhouette"></span></p>
+          <p class="whitespace-pre-line leading-relaxed font-body text-body-md text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">보완 포인트와 코디 연결</span><br><span id="analysis-styling-connection"></span></p>
+          <p class="whitespace-pre-line leading-relaxed font-body text-body-md text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">최고 매칭</span><br><span id="analysis-match"></span></p>
+        </div>
+      </section>
+      <section id="try-on-result" aria-label="가상 착장 결과 미리보기" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+        <div class="relative aspect-[3/4] max-h-[34rem] overflow-hidden rounded-md bg-light-surface-container-low">
+          <img id="tryon-result-image" src="https://lh3.googleusercontent.com/aida/ALJJyrADn2xAXmpki-70nrjwX_ylmvd3kxd6A9c_0yVK7ie0ZS4_RWIqrMZjupamFE9f1nYRlUGOwyLvklG24xPLOkT6BYfjK_E2JU-KtYCJ9WQAEVZSDx4oBayMU57wxJJbDzdBvoIH2M9XgP85b2ZLhrf9jLtcn5AVksfdebwnQ8SGKL_QuCzmq18lDpFE321lTPGQCmSOGoXPihGhmMPqJdjHSlAHnQavl8YeaejNeAr-avCGSBzbwkjJlocBcJ7M" alt="선택한 코디의 가상 착장 결과" class="absolute inset-0 h-full w-full object-cover object-top">
+          <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-gutter-sm bg-gradient-to-t from-light-inverse-surface/90 to-transparent p-gutter-md pt-gutter-xl">
+            <div class="min-w-0">
+              <p class="font-label text-label-sm text-light-inverse-on-surface">VIRTUAL TRY-ON</p>
+              <p id="tryon-overlay-title" class="font-title text-title-md text-light-inverse-on-surface"></p>
+            </div>
+            <div class="w-24 shrink-0 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-1">
+              <img id="tryon-look-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAWnWIaw92qdF13CcTYcvnUL5-R8ErNxMjGFpM-6i6ufoXeRz3Zv14K1QJv8gUscHt-OdNMjcH3YYi7jjKTm1nx_0s__G7AIirXZvjX5jTidXuMIXfgjRpTNz82dbJo9ZExL1USTF0OcAlzbV0x9Bq-Hwrd03hvL-0k07bjkpFkK36nqeiF3JyCmsZtGIiYGpe1Y3qUzfz7U8fXV-QJx6sS0ffaabI-lBKt39SQTel8-JK31pbKsOHyUqtgDA" alt="추천 코디 참고 이미지" class="aspect-[3/4] w-full rounded object-cover object-top">
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col justify-center gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">FIT-TAILORED LOOK</span>
+            <h3 id="tryon-look-name" class="font-headline text-headline-md text-light-on-surface"></h3>
+            <p id="tryon-styling-summary" class="font-body text-body-md text-light-on-surface-variant"></p>
+          </div>
+          <p id="tryon-generation-status" class="font-label text-label-sm text-light-primary" role="status" aria-live="polite"></p>
+          <button id="btn-generate-look" type="button" class="inline-flex w-fit items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-sm text-light-primary hover:bg-light-surface-container-low disabled:cursor-wait disabled:opacity-60" aria-busy="false">
+            <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+            <span data-generation-label>AI 착장 이미지 생성</span>
+          </button>
+          <button id="btn-tryon-products" type="button" class="inline-flex w-fit items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            선택 코디 상품 보기
+          </button>
+          <div id="tryon-product-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" aria-label="선택 코디 착용 상품"></div>
+        </div>
+      </section>
+      <div id="recommendation-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="추천 코디 필터">
+        <button type="button" data-filter="전체" aria-pressed="true" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">전체</button>
+        <button type="button" data-filter="데일리" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">데일리</button>
+        <button type="button" data-filter="오피스" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">오피스</button>
+        <button type="button" data-filter="캐주얼" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">캐주얼</button>
+        <button type="button" data-filter="포멀" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">포멀</button>
+      </div>
+      <div id="recommendation-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg" aria-live="polite"></div>
+    </section>
   </main>
+
+  <dialog id="outfit-dialog" aria-labelledby="outfit-dialog-title" class="w-[min(92vw,32rem)] max-h-[90vh] overflow-y-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-light-on-surface shadow-xl backdrop:bg-light-on-surface/40">
+    <div class="flex items-start justify-between gap-gutter-md">
+      <div>
+        <p id="outfit-dialog-category" class="font-label text-label-sm text-light-primary"></p>
+        <h2 id="outfit-dialog-title" class="mt-gutter-xs font-headline text-headline-md"></h2>
+      </div>
+      <button id="outfit-dialog-close" type="button" aria-label="상세 정보 닫기" class="rounded-full px-gutter-sm py-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low">닫기</button>
+    </div>
+    <p id="outfit-dialog-description" class="mt-gutter-md font-body text-body-md text-light-on-surface-variant"></p>
+    <p id="outfit-dialog-proportion" class="mt-gutter-md rounded-md bg-light-surface-container-low p-gutter-md font-label text-label-sm text-light-on-surface"></p>
+    <p id="outfit-dialog-tip" class="mt-gutter-md font-body text-body-md text-light-on-surface-variant"></p>
+    <p id="outfit-dialog-items" class="mt-gutter-md rounded-md bg-light-surface-container-low p-gutter-md font-label text-label-sm"></p>
+    <div class="mt-gutter-lg flex flex-col gap-gutter-sm">
+      <h3 class="font-title text-title-md">함께 입기 좋은 상품</h3>
+      <div id="outfit-dialog-products" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></div>
+      <p id="outfit-product-feedback" class="font-label text-label-sm text-light-on-surface-variant" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog id="tryon-confirm-dialog" aria-labelledby="tryon-confirm-title" aria-describedby="tryon-confirm-message" class="w-[min(92vw,32rem)] max-h-[90vh] overflow-y-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-light-on-surface shadow-xl backdrop:bg-light-on-surface/40">
+    <div class="flex flex-col gap-gutter-md">
+      <div>
+        <p class="font-label text-label-sm text-light-primary">AI IMAGE GENERATION</p>
+        <h2 id="tryon-confirm-title" class="mt-gutter-xs font-headline text-headline-md">착장 이미지 생성 안내</h2>
+        <p id="tryon-confirm-message" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant"></p>
+      </div>
+      <div class="flex flex-col gap-gutter-sm rounded-md bg-light-surface-container-low p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-light-on-surface-variant">남은 무료 체험</span>
+          <strong id="tryon-confirm-free-remaining" class="font-label text-label-lg text-light-on-surface"></strong>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-light-on-surface-variant">이번 실행</span>
+          <strong id="tryon-confirm-cost" class="font-label text-label-lg text-light-primary"></strong>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-light-on-surface-variant">진행 후 예상 잔여</span>
+          <strong id="tryon-confirm-balance-after" class="text-right font-label text-label-lg text-light-on-surface"></strong>
+        </div>
+      </div>
+      <p class="font-label text-label-sm text-light-on-surface-variant">무료 체험과 크레딧은 현재 브라우저에 저장되는 예시 값이며, 실제 결제·서버 과금 차감과 연동되어 있지 않습니다.</p>
+      <p id="tryon-confirm-availability" class="font-label text-label-sm text-light-error" role="status" aria-live="polite"></p>
+      <div class="flex flex-wrap justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="tryon-confirm-cancel" type="button" class="rounded-full border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">취소</button>
+        <button id="tryon-confirm-accept" type="button" class="rounded-full bg-light-primary px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-primary hover:bg-light-primary-container">안내 확인</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Toast feedback -->
   <div id="input-toast" role="status" aria-live="polite" class="hidden fixed top-20 right-6 z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-full flex items-center gap-gutter-sm">
@@ -394,94 +550,2171 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script data-stitch-original-script="d5823b20be13821e===../../images/sample_user_portrait.jpg">
     (function () {
       const form = document.getElementById('body-input-form');
+      const primaryNavigation = document.getElementById('primary-navigation');
       const heightEl = document.getElementById('spec-height');
       const weightEl = document.getElementById('spec-weight');
       const summaryPill = document.getElementById('spec-summary-pill');
       const photoInput = document.getElementById('full-photo-input');
       const photoPreview = document.getElementById('full-photo-preview');
       const photoName = document.getElementById('full-photo-name');
+      const photoUploadFeedback = document.getElementById('photo-upload-feedback');
+      const styleMoodEl = document.getElementById('style-mood');
+      const styleColorEl = document.getElementById('style-color');
+      const styleDetailsEl = document.getElementById('style-details');
+      const styleDetailsCount = document.getElementById('style-details-count');
       const resetPhotoBtn = document.getElementById('btn-reset-photo');
       const loadSampleBtn = document.getElementById('btn-load-sample');
+      const resetFormBtn = document.getElementById('btn-reset-form');
+      const editMeasurementsBtn = document.getElementById('btn-edit-measurements');
       const toast = document.getElementById('input-toast');
       const toastText = document.getElementById('input-toast-text');
-
-      let selectedFit = '스탠다드 핏';
+      const recommendationSection = document.getElementById('recommendation-section');
+      const recommendationSummary = document.getElementById('recommendation-summary');
+      const recommendationFeedback = document.getElementById('recommendation-feedback');
+      const recommendationList = document.getElementById('recommendation-list');
+      const analysisMethodNote = document.getElementById('analysis-method-note');
+      const analysisBodyShape = document.getElementById('analysis-body-shape');
+      const analysisProportion = document.getElementById('analysis-proportion');
+      const analysisSilhouette = document.getElementById('analysis-silhouette');
+      const analysisStylingConnection = document.getElementById('analysis-styling-connection');
+      const analysisMatch = document.getElementById('analysis-match');
+      const tryOnResultImage = document.getElementById('tryon-result-image');
+      const tryOnLookImage = document.getElementById('tryon-look-image');
+      const tryOnOverlayTitle = document.getElementById('tryon-overlay-title');
+      const tryOnLookName = document.getElementById('tryon-look-name');
+      const tryOnStylingSummary = document.getElementById('tryon-styling-summary');
+      const tryOnGenerationStatus = document.getElementById('tryon-generation-status');
+      const tryOnGenerationButton = document.getElementById('btn-generate-look');
+      const tryOnConfirmDialog = document.getElementById('tryon-confirm-dialog');
+      const tryOnConfirmMessage = document.getElementById('tryon-confirm-message');
+      const tryOnConfirmFreeRemaining = document.getElementById('tryon-confirm-free-remaining');
+      const tryOnConfirmCost = document.getElementById('tryon-confirm-cost');
+      const tryOnConfirmBalanceAfter = document.getElementById('tryon-confirm-balance-after');
+      const tryOnConfirmAvailability = document.getElementById('tryon-confirm-availability');
+      const tryOnConfirmCancelButton = document.getElementById('tryon-confirm-cancel');
+      const tryOnConfirmAcceptButton = document.getElementById('tryon-confirm-accept');
+      const tryOnProductList = document.getElementById('tryon-product-list');
+      const tryOnProductsButton = document.getElementById('btn-tryon-products');
+      const outfitDialog = document.getElementById('outfit-dialog');
+      const outfitDialogProducts = document.getElementById('outfit-dialog-products');
+      const outfitProductFeedback = document.getElementById('outfit-product-feedback');
+      const storageKey = 'fitter-body-preferences';
+      const samplePhoto = photoPreview.src;
+      const API_BASE_URL = (() => {
+        const { protocol, hostname, port, origin } = window.location;
+        if (protocol === 'file:') return 'http://localhost:3000';
+        const codespacesHost = hostname.match(/^(.*)-\d+\.app\.github\.dev$/);
+        if (codespacesHost) return `${protocol}//${codespacesHost[1]}-3000.app.github.dev`;
+        if ((hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1') && port !== '3000') {
+          return `${protocol}//${hostname}:3000`;
+        }
+        return origin;
+      })();
+      const ANALYZE_ENDPOINT = `${API_BASE_URL}/api/analyze`;
+      const TRYON_BILLING = {
+        defaultFreeTrials: 2,
+        defaultCredits: 50,
+        creditsPerGeneration: 10
+      };
+      const AI_CONFIG = {
+        apiBaseUrl: API_BASE_URL,
+        tryOnEndpoint: `${API_BASE_URL}/api/try-on`,
+        productImageEndpoint: `${API_BASE_URL}/api/product-image`,
+        maxImageEdge: 1024,
+        jpegQuality: 0.84,
+        timeoutMs: 90000,
+        productImageDelayMs: 250
+      };
+      const chipDefaults = { gender: '남성복 기준', fit: '스탠다드 핏', budget: '20–50만원대' };
+      const defaultStyleMood = styleMoodEl.options[0]?.value || '미니멀하고 정돈된';
+      const defaultStyleColor = styleColorEl.options[0]?.value || '웜 뉴트럴';
+      const state = {
+        height: 174,
+        weight: 66,
+        photoAttached: false,
+        photoName: '',
+        photoSource: null,
+        photoFingerprint: '',
+        photoMetadata: null,
+        gender: chipDefaults.gender,
+        fit: chipDefaults.fit,
+        budget: chipDefaults.budget,
+        styleMood: defaultStyleMood,
+        styleColor: defaultStyleColor,
+        styleDetails: '',
+        goals: ['다리 비율 강조'],
+        filter: '전체',
+        selectedOutfit: null,
+        selectedProduct: null,
+        generatedLook: null,
+        analysisResult: null,
+        freeTryOnRemaining: TRYON_BILLING.defaultFreeTrials,
+        tryOnCredits: TRYON_BILLING.defaultCredits,
+        analysisRevision: 0,
+        recommendationSource: 'personalized',
+        generated: false
+      };
+      // 제휴/광고 링크는 이 목록의 url만 수정하면 됩니다. 미정이면 빈 문자열('')을 유지하세요.
+      const products = [
+        // 상품 데이터 형식: id, name, price, description, fitNote, url
+        { id: 'daily-shirt', name: '코튼 오버 셔츠', price: 69000, description: '가벼운 레이어드에 잘 어울리는 코튼 셔츠', fitNote: '여유 있는 실루엣으로 평소 사이즈를 권장해요.', url: '' },
+        { id: 'daily-denim', name: '스트레이트 데님 팬츠', price: 89000, description: '다리선을 곧게 정돈하는 스트레이트 데님', fitNote: '허리와 기장을 기준으로 선택해 주세요.', url: '' },
+        { id: 'office-jacket', name: '싱글 테일러드 재킷', price: 189000, description: '어깨선을 단정하게 잡아주는 싱글 재킷', fitNote: '어깨 실측을 우선 확인하고 안에 입을 옷도 고려해 주세요.', url: '' },
+        { id: 'office-trousers', name: '테이퍼드 슬랙스', price: 99000, description: '밑단으로 갈수록 깔끔하게 좁아지는 슬랙스', fitNote: '허리와 밑위가 편안한 사이즈를 권장해요.', url: '' },
+        { id: 'soft-knit', name: '라운드넥 소프트 니트', price: 79000, description: '가벼운 촉감으로 데일리 레이어드에 좋은 니트', fitNote: '레이어드용은 정사이즈, 단독 착용은 여유 사이즈를 고려해 주세요.', url: '' },
+        { id: 'soft-chino', name: '릴랙스 치노 팬츠', price: 85000, description: '움직임이 편하고 실루엣이 자연스러운 치노 팬츠', fitNote: '허리 단면과 밑단 폭을 함께 확인해 주세요.', url: '' },
+        { id: 'formal-blazer', name: '세로 절개 블레이저', price: 219000, description: '세로 라인을 강조해 단정한 인상을 주는 재킷', fitNote: '어깨와 소매 길이가 맞는지 확인해 주세요.', url: '' },
+        { id: 'formal-slacks', name: '하이웨이스트 슬랙스', price: 119000, description: '허리선을 높여 다리 비율을 살리는 슬랙스', fitNote: '허리 위치와 바지 총장을 기준으로 선택해 주세요.', url: '' },
+        { id: 'weekend-sweat', name: '릴랙스 스웨트셔츠', price: 59000, description: '편안한 주말 코디에 활용하기 좋은 스웨트셔츠', fitNote: '오버핏 연출은 한 사이즈 여유 있게 선택해 주세요.', url: '' },
+        { id: 'weekend-pants', name: '이지 와이드 팬츠', price: 79000, description: '여유로운 실루엣과 편안한 착용감의 팬츠', fitNote: '허리 밴딩과 기장 옵션을 확인해 주세요.', url: '' },
+        { id: 'smart-knit', name: '카라 니트 탑', price: 69000, description: '셔츠보다 편안하고 단정한 분위기의 카라 니트', fitNote: '카라가 답답하지 않도록 목둘레를 확인해 주세요.', url: '' },
+        { id: 'smart-pants', name: '세미 와이드 팬츠', price: 95000, description: '다양한 상의와 쉽게 매치되는 세미 와이드 팬츠', fitNote: '허리와 밑단 여유를 함께 확인해 주세요.', url: '' }
+      ];
+      let outfits = [
+        {
+          id: 'daily-layer', name: '균형 잡힌 데일리 레이어드', category: '데일리', tags: ['캐주얼'],
+          genders: ['남성복 기준', '유니섹스'], fits: ['스탠다드 핏', '릴랙스 오버핏'],
+          goals: ['다리 비율 강조', '상체 슬림 연출'],
+          bodyTypes: ['슬림한 체형', '균형 잡힌 체형'], heightRange: [155, 185],
+          description: '상체는 단정한 레이어드로 정돈하고, 스트레이트 실루엣으로 다리 비율을 자연스럽게 살린 코디예요.',
+          proportion: '허리선을 살짝 높이고 바지 밑단을 발등 위로 정리하면 다리가 길어 보여요.',
+          stylingTip: '셔츠 앞부분만 가볍게 넣어 입고, 신발은 하의와 비슷한 톤으로 골라보세요.',
+          productIds: ['daily-shirt', 'daily-denim']
+        },
+        {
+          id: 'clean-office', name: '깔끔한 모던 오피스 룩', category: '오피스', tags: ['포멀'],
+          genders: ['남성복 기준', '여성복 기준'], fits: ['슬림 핏', '스탠다드 핏'],
+          goals: ['어깨 라인 보완', '다리 비율 강조'],
+          bodyTypes: ['균형 잡힌 체형', '편안한 여유 핏이 잘 어울리는 체형'], heightRange: [160, 200],
+          description: '어깨선이 잘 맞는 재킷과 발목이 드러나는 팬츠로 단정하면서도 길어 보이는 비율을 연출합니다.',
+          proportion: '재킷 어깨선과 허리 위치를 맞추고, 발목이 살짝 보이는 기장으로 비율을 정돈해요.',
+          stylingTip: '재킷과 팬츠는 비슷한 명도의 톤으로 맞추고 셔츠나 니트로 차분하게 마무리하세요.',
+          productIds: ['office-jacket', 'office-trousers']
+        },
+        {
+          id: 'soft-casual', name: '편안한 소프트 캐주얼', category: '캐주얼', tags: ['데일리'],
+          genders: ['여성복 기준', '유니섹스'], fits: ['릴랙스 오버핏', '스탠다드 핏'],
+          goals: ['하체 여유 핏', '상체 슬림 연출'],
+          bodyTypes: ['슬림한 체형', '균형 잡힌 체형'], heightRange: [150, 180],
+          description: '부드러운 소재와 여유 있는 핏을 활용해 편안함을 유지하면서 전체 실루엣은 깔끔하게 잡아줍니다.',
+          proportion: '상의는 부드럽게 여유를 주고 하의는 발목이 드러나는 길이로 마무리해 균형을 맞춰요.',
+          stylingTip: '밝은 니트와 뉴트럴 톤 팬츠를 매치하면 편안하면서도 정돈된 인상을 줍니다.',
+          productIds: ['soft-knit', 'soft-chino']
+        },
+        {
+          id: 'longline-formal', name: '비율을 살린 포멀 셋업', category: '포멀', tags: ['오피스'],
+          genders: ['여성복 기준', '유니섹스'], fits: ['슬림 핏', '스탠다드 핏'],
+          goals: ['다리 비율 강조', '어깨 라인 보완'],
+          bodyTypes: ['균형 잡힌 체형', '편안한 여유 핏이 잘 어울리는 체형'], heightRange: [155, 210],
+          description: '세로로 이어지는 색감과 허리선이 높은 하의가 다리를 길어 보이게 하고 균형 잡힌 인상을 완성합니다.',
+          proportion: '높은 허리선과 세로로 이어지는 컬러가 하체 비율을 길고 매끈하게 보여줘요.',
+          stylingTip: '이너와 하의를 비슷한 색으로 연결하고, 재킷은 골반선에 맞춰 선택해보세요.',
+          productIds: ['formal-blazer', 'formal-slacks']
+        },
+        {
+          id: 'relaxed-weekend', name: '여유로운 주말 스트리트 룩', category: '캐주얼', tags: ['데일리'],
+          genders: ['남성복 기준', '유니섹스'], fits: ['릴랙스 오버핏', '스탠다드 핏'],
+          goals: ['하체 여유 핏', '어깨 라인 보완'],
+          bodyTypes: ['슬림한 체형', '편안한 여유 핏이 잘 어울리는 체형'], heightRange: [155, 200],
+          description: '상하의 중 한쪽에 볼륨을 모아 편안한 오버핏을 연출하고, 간결한 컬러 조합으로 부담을 줄였습니다.',
+          proportion: '상의와 하의 중 한쪽에만 볼륨을 더해 전체 실루엣이 묻히지 않도록 해요.',
+          stylingTip: '스웨트셔츠가 넉넉하다면 팬츠는 스트레이트 핏으로 맞춰 안정감을 주세요.',
+          productIds: ['weekend-sweat', 'weekend-pants']
+        },
+        {
+          id: 'smart-casual', name: '가벼운 스마트 캐주얼', category: '오피스', tags: ['데일리', '포멀'],
+          genders: ['남성복 기준', '여성복 기준', '유니섹스'], fits: ['스탠다드 핏', '슬림 핏'],
+          goals: ['상체 슬림 연출', '하체 여유 핏'],
+          bodyTypes: ['슬림한 체형', '균형 잡힌 체형', '편안한 여유 핏이 잘 어울리는 체형'], heightRange: [150, 200],
+          description: '격식을 갖춘 상의에 편안한 팬츠를 매치해 출근과 약속에 두루 활용할 수 있는 균형을 맞췄습니다.',
+          proportion: '상의는 단정하게, 하의는 세미 와이드로 정리해 편안함과 단정함을 함께 살려요.',
+          stylingTip: '신발의 색을 하의와 맞추면 룩이 자연스럽게 이어져 출근과 약속 모두에 잘 어울립니다.',
+          productIds: ['smart-knit', 'smart-pants']
+        }
+      ];
+      const outfitTemplates = outfits.map((outfit) => ({
+        ...outfit,
+        tags: [...outfit.tags],
+        genders: [...outfit.genders],
+        fits: [...outfit.fits],
+        goals: [...outfit.goals],
+        bodyTypes: [...outfit.bodyTypes],
+        heightRange: [...outfit.heightRange],
+        productIds: [...outfit.productIds]
+      }));
+      const outfitPreviewImages = {
+        'daily-layer': 'https://lh3.googleusercontent.com/aida/ALJJyrAWnWIaw92qdF13CcTYcvnUL5-R8ErNxMjGFpM-6i6ufoXeRz3Zv14K1QJv8gUscHt-OdNMjcH3YYi7jjKTm1nx_0s__G7AIirXZvjX5jTidXuMIXfgjRpTNz82dbJo9ZExL1USTF0OcAlzbV0x9Bq-Hwrd03hvL-0k07bjkpFkK36nqeiF3JyCmsZtGIiYGpe1Y3qUzfz7U8fXV-QJx6sS0ffaabI-lBKt39SQTel8-JK31pbKsOHyUqtgDA',
+        'clean-office': 'https://lh3.googleusercontent.com/aida/ALJJyrDvLRS8xtT7JRG0M1WgxRWUFYWolHxgvOLiMQ4Cj26uNHx2VrNqurcATpLe3Vki5uwfMYr_O6YBoy970x5X-VTm0KdBM6BkmWafHmkn4Woqo5tpT8ddx1dQW1dJ35LQZs5Qst_ZDfj5guSiM6_I9hlWK5OpLPEpHbTBgHXMeJPjpUDtcZXUiwmkM_WToW1RWB8t59Kxt0znI-kaE1AXq1bkHXR1E2FGBvhfStRWNW2lNkcSjusIp3WBo5Vu0xtJsw',
+        'soft-casual': 'https://lh3.googleusercontent.com/aida/ALJJyrC03rL5rToMiS51vIbpzTdbD9UCRmy8G_K4E7SVNCRzrxwRryTykEN-LhZ-a7DkvuVwNui0Y-i1ygiqNeZ08qNowvgL32EE60nIzCSdy7m_dP81AHPLUIcxG8uyAjR_lNsbvwNS_7L742Xuueu_Z8olR5QP4l_qJvAgMWc1vtzCNFfKYN1B91lh0HsGxV5H18Z-YFx_kR36kKAwWM-N3KVDsjyqyfXkrFSR2HesO4Ko7n6PANzXHZAKZYQ9',
+        'longline-formal': 'https://lh3.googleusercontent.com/aida/ALJJyrDvLRS8xtT7JRG0M1WgxRWUFYWolHxgvOLiMQ4Cj26uNHx2VrNqurcATpLe3Vki5uwfMYr_O6YBoy970x5X-VTm0KdBM6BkmWafHmkn4Woqo5tpT8ddx1dQW1dJ35LQZs5Qst_ZDfj5guSiM6_I9hlWK5OpLPEpHbTBgHXMeJPjpUDtcZXUiwmkM_WToW1RWB8t59Kxt0znI-kaE1AXq1bkHXR1E2FGBvhfStRWNW2lNkcSjusIp3WBo5Vu0xtJsw',
+        'relaxed-weekend': 'https://lh3.googleusercontent.com/aida/ALJJyrC03rL5rToMiS51vIbpzTdbD9UCRmy8G_K4E7SVNCRzrxwRryTykEN-LhZ-a7DkvuVwNui0Y-i1ygiqNeZ08qNowvgL32EE60nIzCSdy7m_dP81AHPLUIcxG8uyAjR_lNsbvwNS_7L742Xuueu_Z8olR5QP4l_qJvAgMWc1vtzCNFfKYN1B91lh0HsGxV5H18Z-YFx_kR36kKAwWM-N3KVDsjyqyfXkrFSR2HesO4Ko7n6PANzXHZAKZYQ9',
+        'smart-casual': 'https://lh3.googleusercontent.com/aida/ALJJyrAWnWIaw92qdF13CcTYcvnUL5-R8ErNxMjGFpM-6i6ufoXeRz3Zv14K1QJv8gUscHt-OdNMjcH3YYi7jjKTm1nx_0s__G7AIirXZvjX5jTidXuMIXfgjRpTNz82dbJo9ZExL1USTF0OcAlzbV0x9Bq-Hwrd03hvL-0k07bjkpFkK36nqeiF3JyCmsZtGIiYGpe1Y3qUzfz7U8fXV-QJx6sS0ffaabI-lBKt39SQTel8-JK31pbKsOHyUqtgDA'
+      };
+      let toastTimer;
+      let activePhotoUrl = null;
+      let activePhotoFile = null;
+      let photoValidationId = 0;
+      let analysisTimer = null;
+      let pendingNavigationAction = null;
+      let tryOnRequestId = 0;
+      let tryOnController = null;
+      let recommendationController = null;
+      let recommendationRequestId = 0;
+      let tryOnMode = 'demo';
+      let hasTryOnPreview = false;
+      let isGeneratingLook = false;
+      let isGeneratingRecommendations = false;
+      let pendingTryOnOutfit = null;
+      const productImageCache = new Map();
 
       function showToast(msg) {
         toastText.textContent = msg;
         toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 2600);
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function updateTryOnConfirmation() {
+        tryOnConfirmFreeRemaining.textContent = `${state.freeTryOnRemaining}회`;
+        tryOnConfirmCost.textContent = '현재 차감 없음';
+        tryOnConfirmBalanceAfter.textContent =
+          `무료 체험 ${state.freeTryOnRemaining}회 · 크레딧 ${state.tryOnCredits}개`;
+        tryOnConfirmMessage.textContent = 'AI 착장 이미지 생성 기능은 현재 준비 중입니다.';
+        tryOnConfirmAvailability.textContent = '기능이 연결되기 전까지는 생성 요청을 보내지 않으며 무료 체험 횟수와 크레딧도 차감되지 않습니다.';
+        tryOnConfirmAcceptButton.disabled = false;
+      }
+
+      function openTryOnConfirmation(outfit) {
+        if (!tryOnConfirmDialog || !outfit || isGeneratingLook) return;
+        pendingTryOnOutfit = outfit;
+        updateTryOnConfirmation();
+        if (tryOnConfirmDialog.open) return;
+        try {
+          tryOnConfirmDialog.showModal();
+        } catch (error) {
+          pendingTryOnOutfit = null;
+          showToast('생성 안내를 열지 못했습니다. 다시 시도해 주세요.');
+        }
+      }
+
+      function confirmTryOnGeneration() {
+        pendingTryOnOutfit = null;
+        tryOnConfirmDialog.close();
+        tryOnGenerationStatus.textContent = 'AI 착장 이미지 생성 기능은 현재 준비 중입니다.';
+        showToast('AI 착장 이미지 생성 기능은 현재 준비 중입니다.');
+      }
+
+      function getValidMeasurement(input, min, max) {
+        const value = Number(input.value);
+        return input.value.trim() !== '' && Number.isFinite(value) && value >= min && value <= max ? value : null;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({
+            height: heightEl.value,
+            weight: weightEl.value,
+            gender: state.gender,
+            fit: state.fit,
+            budget: state.budget,
+            styleMood: state.styleMood,
+            styleColor: state.styleColor,
+            styleDetails: state.styleDetails,
+            goals: state.goals,
+            filter: state.filter,
+            photoSource: state.photoSource,
+            photoFingerprint: state.photoFingerprint,
+            photoMetadata: state.photoMetadata,
+            analysisRevision: state.analysisRevision,
+            generated: state.generated,
+            selectedOutfit: state.selectedOutfit,
+            selectedProduct: state.selectedProduct,
+            freeTryOnRemaining: state.freeTryOnRemaining,
+            tryOnCredits: state.tryOnCredits,
+            generatedLook: state.generatedLook && {
+              outfitId: state.generatedLook.outfitId,
+              prompt: state.generatedLook.prompt,
+              imageUrl: state.generatedLook.imageUrl,
+              inlineResult: state.generatedLook.inlineResult === true,
+              generatedAt: state.generatedLook.generatedAt
+            }
+          }));
+        } catch (error) {
+          showToast('브라우저에 입력 상태를 저장하지 못했습니다.');
+        }
       }
 
       function updateSummary() {
-        const h = parseInt(heightEl.value, 10) || 174;
-        const w = parseInt(weightEl.value, 10) || 66;
-        summaryPill.textContent = `${h} cm · ${w} kg · ${selectedFit}`;
+        const height = getValidMeasurement(heightEl, 140, 210);
+        const weight = getValidMeasurement(weightEl, 35, 140);
+        state.height = height;
+        state.weight = weight;
+        const heightText = height === null ? '키 입력' : `${height} cm`;
+        const weightText = weight === null ? '몸무게 입력' : `${weight} kg`;
+        summaryPill.textContent = `${heightText} · ${weightText} · ${state.gender} · ${state.fit}`;
+        const heightHint = document.getElementById('spec-height-hint');
+        const weightHint = document.getElementById('spec-weight-hint');
+        heightEl.setAttribute('aria-invalid', height === null ? 'true' : 'false');
+        weightEl.setAttribute('aria-invalid', weight === null ? 'true' : 'false');
+        heightHint.textContent = height === null ? '140–210 cm 범위의 숫자를 입력해 주세요' : '140–210 cm 범위 입력';
+        weightHint.textContent = weight === null ? '35–140 kg 범위의 숫자를 입력해 주세요' : '체형 비율 계산에만 사용됩니다';
+        heightHint.classList.toggle('text-light-error', height === null);
+        weightHint.classList.toggle('text-light-error', weight === null);
+        saveState();
+        if (state.generated) {
+          if (height !== null && weight !== null) {
+            outfits = createPersonalizedOutfits();
+            state.recommendationSource = 'personalized';
+            if (!outfits.some((outfit) => outfit.id === state.selectedOutfit)) state.selectedOutfit = null;
+            renderRecommendations();
+          } else {
+            recommendationList.replaceChildren();
+            recommendationSummary.textContent = '키와 몸무게를 안내된 범위로 입력하면 추천 결과가 업데이트됩니다.';
+            recommendationFeedback.textContent = '입력값을 확인해 주세요.';
+          }
+        }
       }
 
-      heightEl.addEventListener('input', updateSummary);
-      weightEl.addEventListener('input', updateSummary);
+      function setChipStyle(button, active, isMulti) {
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        button.classList.toggle('bg-light-primary', active && !isMulti);
+        button.classList.toggle('text-light-on-primary', active && !isMulti);
+        button.classList.toggle('bg-light-secondary-container', active && isMulti);
+        button.classList.toggle('text-light-on-secondary-container', active && isMulti);
+        button.classList.toggle('bg-light-surface-container-lowest', !active);
+        button.classList.toggle('border', !active);
+        button.classList.toggle('border-light-outline-variant', !active);
+        button.classList.toggle('text-light-on-surface', !active);
+        button.classList.toggle('hover:bg-light-surface-container-low', !active);
+      }
+
+      function restoreState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          if (!saved || typeof saved !== 'object') return;
+          if (typeof saved.height === 'string') heightEl.value = saved.height;
+          if (typeof saved.weight === 'string') weightEl.value = saved.weight;
+          if (Array.from(styleMoodEl.options).some((option) => option.value === saved.styleMood)) {
+            styleMoodEl.value = saved.styleMood;
+            state.styleMood = saved.styleMood;
+          }
+          if (Array.from(styleColorEl.options).some((option) => option.value === saved.styleColor)) {
+            styleColorEl.value = saved.styleColor;
+            state.styleColor = saved.styleColor;
+          }
+          if (typeof saved.styleDetails === 'string') {
+            styleDetailsEl.value = saved.styleDetails.slice(0, 180);
+            state.styleDetails = styleDetailsEl.value.trim();
+          }
+          updateStyleDetailsCount();
+          state.photoSource = saved.photoSource === 'sample' || saved.photoSource === 'upload' ? saved.photoSource : null;
+          state.photoAttached = state.photoSource === 'sample';
+          state.photoName = state.photoAttached ? '샘플_전신_사진.jpg' : '';
+          state.photoFingerprint = typeof saved.photoFingerprint === 'string' ? saved.photoFingerprint.slice(0, 100) : '';
+          state.photoMetadata = saved.photoMetadata && typeof saved.photoMetadata === 'object'
+            ? {
+              fileName: typeof saved.photoMetadata.fileName === 'string' ? saved.photoMetadata.fileName.slice(0, 160) : '',
+              size: Number.isFinite(saved.photoMetadata.size) ? Math.max(0, saved.photoMetadata.size) : 0,
+              width: Number.isFinite(saved.photoMetadata.width) ? Math.max(0, saved.photoMetadata.width) : 0,
+              height: Number.isFinite(saved.photoMetadata.height) ? Math.max(0, saved.photoMetadata.height) : 0,
+              pixelSampleHash: typeof saved.photoMetadata.pixelSampleHash === 'string' ? saved.photoMetadata.pixelSampleHash.slice(0, 24) : ''
+            }
+            : null;
+          state.analysisRevision = Number.isSafeInteger(saved.analysisRevision) && saved.analysisRevision >= 0 ? saved.analysisRevision : 0;
+          state.freeTryOnRemaining = Number.isSafeInteger(saved.freeTryOnRemaining) && saved.freeTryOnRemaining >= 0
+            ? saved.freeTryOnRemaining
+            : TRYON_BILLING.defaultFreeTrials;
+          state.tryOnCredits = Number.isSafeInteger(saved.tryOnCredits) && saved.tryOnCredits >= 0
+            ? saved.tryOnCredits
+            : TRYON_BILLING.defaultCredits;
+          photoPreview.src = samplePhoto;
+          photoName.textContent = state.photoAttached ? state.photoName : '샘플_전신_사진.jpg';
+          ['gender', 'fit', 'budget'].forEach((group) => {
+            const button = Array.from(document.querySelectorAll(`.group-chip[data-group="${group}"]`))
+              .find((item) => item.dataset.value === saved[group]);
+            if (button) {
+              state[group] = saved[group];
+              document.querySelectorAll(`.group-chip[data-group="${group}"]`).forEach((item) => setChipStyle(item, item === button, false));
+            }
+          });
+          if (Array.isArray(saved.goals)) {
+            state.goals = saved.goals.filter((goal) => Array.from(document.querySelectorAll('.multi-chip')).some((chip) => chip.textContent.trim() === goal));
+            document.querySelectorAll('.multi-chip').forEach((button) => setChipStyle(button, state.goals.includes(button.textContent.trim()), true));
+          }
+          const filterButton = Array.from(document.querySelectorAll('.filter-chip'))
+            .find((button) => button.dataset.filter === saved.filter);
+          state.filter = filterButton ? filterButton.dataset.filter : '전체';
+          document.querySelectorAll('.filter-chip').forEach((button) => {
+            setChipStyle(button, button.dataset.filter === state.filter, false);
+          });
+          state.height = getValidMeasurement(heightEl, 140, 210);
+          state.weight = getValidMeasurement(weightEl, 35, 140);
+          state.generated = saved.generated === true;
+          if (state.generated && state.height !== null && state.weight !== null) {
+            outfits = createPersonalizedOutfits();
+          }
+          const selectedOutfit = outfits.find((outfit) => outfit.id === saved.selectedOutfit);
+          state.selectedOutfit = selectedOutfit ? selectedOutfit.id : null;
+          state.selectedProduct = selectedOutfit && getOutfitProducts(selectedOutfit).some((product) => product.id === saved.selectedProduct)
+            ? saved.selectedProduct
+            : null;
+          if (saved.generatedLook && typeof saved.generatedLook === 'object') {
+            const generatedOutfit = outfits.find((outfit) => outfit.id === saved.generatedLook.outfitId);
+            const prompt = typeof saved.generatedLook.prompt === 'string' ? saved.generatedLook.prompt.slice(0, 2000) : '';
+            let imageUrl = null;
+            if (typeof saved.generatedLook.imageUrl === 'string' && saved.generatedLook.imageUrl) {
+              try {
+                imageUrl = getSafeGeneratedImageUrl(saved.generatedLook.imageUrl, new URL(AI_CONFIG.tryOnEndpoint, window.location.href).href);
+              } catch (error) {
+                imageUrl = null;
+              }
+            }
+            if (generatedOutfit && prompt) {
+              state.generatedLook = {
+                outfitId: generatedOutfit.id,
+                prompt,
+                imageUrl,
+                inlineResult: saved.generatedLook.inlineResult === true,
+                generatedAt: Number.isFinite(saved.generatedLook.generatedAt) ? saved.generatedLook.generatedAt : null
+              };
+            }
+          }
+          if (state.generated) {
+            recommendationSection.classList.remove('hidden');
+            recommendationSection.classList.add('flex');
+            editMeasurementsBtn.classList.remove('hidden');
+            if (state.photoSource === 'upload') {
+              showToast('최근 추천은 복원했어요. 업로드 사진은 저장하지 않아 다시 선택해 주세요.');
+            }
+          }
+        } catch (error) {
+          showToast('저장된 입력 정보를 읽지 못해 기본값으로 시작합니다.');
+        }
+      }
+
+      function resetForm() {
+        stopAnalysis();
+        heightEl.value = '174';
+        weightEl.value = '66';
+        Object.assign(state, {
+          height: 174,
+          weight: 66,
+          gender: chipDefaults.gender,
+          fit: chipDefaults.fit,
+          budget: chipDefaults.budget,
+          styleMood: defaultStyleMood,
+          styleColor: defaultStyleColor,
+          styleDetails: '',
+          goals: ['다리 비율 강조'],
+          photoSource: null,
+          photoFingerprint: '',
+          photoMetadata: null,
+          analysisRevision: 0,
+          recommendationSource: 'personalized',
+          filter: '전체',
+          selectedOutfit: null,
+          selectedProduct: null,
+          generatedLook: null,
+          analysisResult: null,
+          generated: false
+        });
+        styleMoodEl.value = defaultStyleMood;
+        styleColorEl.value = defaultStyleColor;
+        styleDetailsEl.value = '';
+        updateStyleDetailsCount();
+        setTryOnGenerationLoading(false);
+        document.querySelectorAll('.group-chip').forEach((button) => {
+          setChipStyle(button, button.dataset.value === state[button.dataset.group], false);
+        });
+        document.querySelectorAll('.multi-chip').forEach((button) => {
+          setChipStyle(button, state.goals.includes(button.textContent.trim()), true);
+        });
+        document.querySelectorAll('.filter-chip').forEach((button) => {
+          setChipStyle(button, button.dataset.filter === state.filter, false);
+        });
+        resetPhoto();
+        recommendationSection.classList.add('hidden');
+        recommendationSection.classList.remove('flex');
+        recommendationList.replaceChildren();
+        recommendationSummary.textContent = '';
+        recommendationFeedback.textContent = '';
+        editMeasurementsBtn.classList.add('hidden');
+        updateSummary();
+        showToast('입력 정보와 추천 결과를 초기화했어요.');
+      }
+
+      function returnToEditMode() {
+        stopAnalysis();
+        tryOnRequestId += 1;
+        if (tryOnController) tryOnController.abort();
+        tryOnController = null;
+        setTryOnGenerationLoading(false);
+        state.generated = false;
+        state.selectedOutfit = null;
+        state.selectedProduct = null;
+        state.generatedLook = null;
+        hasTryOnPreview = false;
+        recommendationSection.classList.add('hidden');
+        recommendationSection.classList.remove('flex');
+        recommendationList.replaceChildren();
+        editMeasurementsBtn.classList.add('hidden');
+        saveState();
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        heightEl.focus({ preventScroll: true });
+        showToast('체형 정보를 수정한 뒤 다시 추천을 받아보세요.');
+      }
+
+      function stopAnalysis() {
+        pendingNavigationAction = null;
+        cancelRecommendationRequest();
+        if (analysisTimer !== null) {
+          window.clearTimeout(analysisTimer);
+          analysisTimer = null;
+        }
+        setRecommendationLoading(false);
+      }
+
+      function getBodyShape() {
+        const bmi = state.weight / ((state.height / 100) ** 2);
+        if (bmi < 18.5) return '슬림한 체형';
+        if (bmi < 25) return '균형 잡힌 체형';
+        return '편안한 여유 핏이 잘 어울리는 체형';
+      }
+
+      function getProportionInsight() {
+        if (state.height < 160) return '허리선을 높이고 상·하의 톤을 연결해 세로 비율을 살려요.';
+        if (state.height >= 180) return '상의 기장과 팬츠 여유를 균형 있게 맞춰 긴 실루엣을 정돈해요.';
+        if (getBodyShape() === '편안한 여유 핏이 잘 어울리는 체형') return '상체는 단정하게, 하의는 스트레이트로 정리해 균형을 맞춰요.';
+        return '하이웨이스트와 스트레이트 하의로 자연스러운 다리 비율을 강조해요.';
+      }
+
+      function getRecommendedSilhouette() {
+        if (state.fit === '슬림 핏') return '어깨선이 맞는 슬림 재킷 + 스트레이트 하의';
+        if (state.fit === '릴랙스 오버핏') return '여유 있는 아우터 + 밑단이 정돈된 하의';
+        return '세미 오버핏 아우터 + 스트레이트 하의';
+      }
+
+      function renderBodyAnalysisSummary(outfit) {
+        const analysis = state.analysisResult;
+        const analysisText = (value, fallback) => safeRecommendationText(value, fallback, 1800);
+        if (analysisMethodNote) {
+          analysisMethodNote.textContent = analysis?.summary
+            ? analysisText(analysis.summary, '')
+            : analysis?.error
+              ? 'Gemini 분석 결과를 받지 못해 키·몸무게와 선택한 스타일 정보만 표시합니다.'
+              : '사진과 입력한 신체·스타일 정보를 바탕으로 Gemini AI 분석을 진행합니다. 체형 타입은 의학적 진단이 아닌 스타일링 참고 제안입니다.';
+        }
+        if (analysisBodyShape) {
+          analysisBodyShape.textContent = analysis?.bodyShape
+            ? analysisText(analysis.bodyShape, getBodyShape())
+            : `${state.height} cm · ${state.weight} kg · ${getBodyShape()} (입력값 기반 참고 제안)`;
+        }
+        if (analysisProportion) {
+          analysisProportion.textContent = analysis?.proportion
+            ? analysisText(analysis.proportion, getProportionInsight())
+            : getProportionInsight();
+        }
+        if (analysisSilhouette) {
+          analysisSilhouette.textContent = analysis?.silhouette
+            ? analysisText(analysis.silhouette, getRecommendedSilhouette())
+            : getRecommendedSilhouette();
+        }
+        if (analysisStylingConnection) {
+          analysisStylingConnection.textContent = analysis?.stylingConnection
+            ? analysisText(analysis.stylingConnection, '')
+            : outfit
+              ? `${personalizedDescription(outfit)} ${outfit.proportion} ${outfit.stylingTip}`
+              : '추천 코디가 선택되면 보완 포인트와 스타일링의 연결을 안내합니다.';
+        }
+        if (analysisMatch) analysisMatch.textContent = outfit ? `${outfit.name} · ${matchingRate(outfit)}%` : '조건에 맞는 추천을 준비 중입니다.';
+      }
+
+      function getTryOnPrompt(outfit) {
+        const productsForLook = getOutfitProducts(outfit);
+        const productNames = productsForLook.map((product) => product.name).join(' · ');
+        const detailRequest = state.styleDetails.trim() || '추가 요청 없음';
+        return [
+          `전신 사진 속 인물의 정체성과 얼굴, 체형 비율을 유지한 사실적인 가상 착장 이미지를 생성해 주세요.`,
+          `신체 스펙: 키 ${state.height} cm, 몸무게 ${state.weight} kg, ${getBodyShape()}.`,
+          `핏: ${state.fit}. 보완 포인트: ${state.goals.join(', ') || '자연스러운 균형'}.`,
+          `스타일 무드: ${state.styleMood}. 색상 톤: ${state.styleColor}.`,
+          `코디: ${outfit.name}. ${outfit.description} ${outfit.proportion}`,
+          `스타일링 팁: ${outfit.stylingTip}. 착용 상품: ${productNames || '추천 코디 구성에 따름'}.`,
+          `추가 요청: ${detailRequest}. 옷을 제외한 배경과 인물의 특징은 가능한 한 유지하고, 의류의 형태와 색상을 자연스럽게 표현해 주세요.`
+        ].join(' ');
+      }
+
+      function updateTryOnCopy(outfit) {
+        const prompt = getTryOnPrompt(outfit);
+        const previewImage = outfitPreviewImages[outfit.id] || samplePhoto;
+        if (tryOnOverlayTitle) tryOnOverlayTitle.textContent = outfit.name;
+        if (tryOnLookName) tryOnLookName.textContent = outfit.name;
+        if (tryOnStylingSummary) {
+          tryOnStylingSummary.textContent = `${personalizedDescription(outfit)} ${outfit.stylingTip} 무드: ${state.styleMood}. 컬러: ${state.styleColor}.${state.styleDetails ? ` 추가 요청: ${state.styleDetails}` : ''}`;
+        }
+        if (tryOnLookImage) {
+          tryOnLookImage.src = previewImage;
+          tryOnLookImage.alt = `${outfit.name} 추천 룩 이미지`;
+        }
+        return prompt;
+      }
+
+      function setTryOnGenerationLoading(loading) {
+        isGeneratingLook = loading;
+        if (tryOnGenerationButton) {
+          tryOnGenerationButton.disabled = loading || isGeneratingRecommendations;
+          tryOnGenerationButton.setAttribute('aria-busy', loading ? 'true' : 'false');
+          const label = tryOnGenerationButton.querySelector('[data-generation-label]');
+          if (label) label.textContent = loading ? '이미지 생성 중…' : 'AI 착장 이미지 생성';
+          const icon = tryOnGenerationButton.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = loading ? 'progress_activity' : 'auto_awesome';
+            icon.classList.toggle('animate-spin', loading);
+          }
+        }
+        const submitButton = form.querySelector('button[type="submit"]');
+        if (submitButton && analysisTimer === null) {
+          submitButton.disabled = loading || isGeneratingRecommendations;
+          const label = submitButton.querySelector('[data-design-text-token="label-lg"]');
+          if (label) label.textContent = isGeneratingRecommendations
+            ? '개인 맞춤 코디를 찾고 있어요…'
+            : loading
+              ? '이미지 생성 중…'
+              : 'AI 체형 분석 및 코디 추천';
+        }
+      }
+
+      function updateStyleDetailsCount() {
+        if (styleDetailsCount) styleDetailsCount.textContent = `${styleDetailsEl.value.length} / 180`;
+      }
+
+      function invalidateGeneratedLook() {
+        cancelRecommendationRequest();
+        tryOnRequestId += 1;
+        if (tryOnController) tryOnController.abort();
+        tryOnController = null;
+        setTryOnGenerationLoading(false);
+        if (state.generatedLook) {
+          state.generatedLook = null;
+          saveState();
+        }
+        productImageCache.clear();
+        hasTryOnPreview = false;
+      }
+
+      function getSafeApiEndpoint(path) {
+        const configuredBase = AI_CONFIG.apiBaseUrl.trim();
+        const isExplicitHttpsEndpoint = typeof path === 'string' && /^https:\/\//i.test(path.trim());
+        const hostname = window.location.hostname;
+        const isLocalHost = !hostname || hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
+        let baseUrl;
+        if (configuredBase) {
+          baseUrl = new URL(configuredBase, window.location.href);
+        } else if (window.location.protocol === 'file:' || !hostname) {
+          baseUrl = new URL('http://localhost:3000');
+        } else if (isLocalHost && window.location.port !== '3000') {
+          baseUrl = new URL(`http://${hostname}:3000`);
+        } else {
+          baseUrl = new URL(window.location.origin);
+        }
+        const endpoint = new URL(path, baseUrl);
+        const sameOrigin = endpoint.origin === window.location.origin;
+        const sameHost = hostname && endpoint.hostname === hostname &&
+          endpoint.protocol === window.location.protocol;
+        const localApi = isLocalHost &&
+          (endpoint.hostname === 'localhost' || endpoint.hostname === '127.0.0.1' || endpoint.hostname === '::1') &&
+          endpoint.protocol === 'http:';
+        const configuredHttpsApi = configuredBase && endpoint.protocol === 'https:';
+        if (
+          (endpoint.protocol !== 'https:' && endpoint.protocol !== 'http:') ||
+          endpoint.username ||
+          endpoint.password ||
+          (!sameOrigin && !sameHost && !localApi && !configuredHttpsApi && !isExplicitHttpsEndpoint)
+        ) {
+          throw new Error('AI API 주소를 현재 사이트 또는 신뢰할 수 있는 HTTPS 서버로 설정해 주세요.');
+        }
+        return endpoint.href;
+      }
+
+      function getSafeGeneratedImageUrl(value, endpoint) {
+        if (typeof value !== 'string' || !value.trim()) {
+          throw new Error('이미지 생성 API 응답에 결과 이미지가 없습니다.');
+        }
+        if (/^data:image\/(?:png|jpeg|webp|avif);base64,/i.test(value)) return value;
+        const imageUrl = new URL(value, endpoint);
+        if (
+          (imageUrl.protocol !== 'https:' &&
+            imageUrl.origin !== window.location.origin &&
+            imageUrl.origin !== new URL(endpoint).origin) ||
+          imageUrl.username ||
+          imageUrl.password
+        ) {
+          throw new Error('생성 이미지 주소가 안전하지 않습니다.');
+        }
+        return imageUrl.href;
+      }
+
+      function getImageFromApiResponse(result, endpoint) {
+        if (!result || typeof result !== 'object') {
+          throw new Error('이미지 생성 API 응답 형식이 올바르지 않습니다.');
+        }
+        let imageValue = result.imageUrl || result.imageDataUrl;
+        const mimeType = typeof result.mimeType === 'string' && /^image\/(?:png|jpeg|webp|avif)$/i.test(result.mimeType)
+          ? result.mimeType
+          : 'image/png';
+        if (!imageValue && typeof result.imageData === 'string') {
+          const imageData = result.imageData.trim();
+          imageValue = /^data:image\//i.test(imageData) ? imageData : `data:${mimeType};base64,${imageData}`;
+        }
+        if (!imageValue && typeof result.imageBase64 === 'string') {
+          imageValue = `data:${mimeType};base64,${result.imageBase64}`;
+        }
+        return getSafeGeneratedImageUrl(imageValue, endpoint);
+      }
+
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string') resolve(reader.result);
+            else reject(new Error('업로드 사진을 전송 형식으로 변환하지 못했습니다.'));
+          };
+          reader.onerror = () => reject(new Error('업로드 사진을 읽지 못했습니다.'));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      function verifyGeneratedImage(url) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          const timeoutId = window.setTimeout(() => {
+            image.src = '';
+            reject(new Error('생성된 이미지 로딩 시간이 초과되었습니다.'));
+          }, 15000);
+          image.onload = () => {
+            window.clearTimeout(timeoutId);
+            resolve(true);
+          };
+          image.onerror = () => {
+            window.clearTimeout(timeoutId);
+            reject(new Error('생성된 이미지 파일을 불러오지 못했습니다.'));
+          };
+          image.src = url;
+        });
+      }
+
+      async function resizePhotoForApi(file) {
+        let drawable;
+        let releaseDrawable = () => {};
+        if (typeof createImageBitmap === 'function') {
+          drawable = await createImageBitmap(file);
+          releaseDrawable = () => drawable.close();
+        } else {
+          const objectUrl = URL.createObjectURL(file);
+          try {
+            drawable = await new Promise((resolve, reject) => {
+              const image = new Image();
+              image.onload = () => resolve(image);
+              image.onerror = () => reject(new Error('사진을 읽지 못했습니다.'));
+              image.src = objectUrl;
+            });
+          } catch (error) {
+            URL.revokeObjectURL(objectUrl);
+            throw error;
+          }
+          releaseDrawable = () => URL.revokeObjectURL(objectUrl);
+        }
+        try {
+          const scale = Math.min(1, AI_CONFIG.maxImageEdge / Math.max(drawable.width, drawable.height));
+          const width = Math.max(1, Math.round(drawable.width * scale));
+          const height = Math.max(1, Math.round(drawable.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const context = canvas.getContext('2d');
+          if (!context) throw new Error('사진 크기를 조정할 수 없습니다.');
+          context.drawImage(drawable, 0, 0, width, height);
+          const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob((result) => result ? resolve(result) : reject(new Error('조정된 사진을 준비하지 못했습니다.')), 'image/jpeg', AI_CONFIG.jpegQuality);
+          });
+          return {
+            blob,
+            originalWidth: drawable.width,
+            originalHeight: drawable.height,
+            width,
+            height,
+            mimeType: blob.type || 'image/jpeg'
+          };
+        } finally {
+          releaseDrawable();
+        }
+      }
+
+      async function requestTryOnImage(endpoint, outfit, prompt, requestId) {
+        if (typeof fetch !== 'function' || typeof FileReader !== 'function') {
+          throw new Error('이 브라우저에서는 이미지 생성 API를 사용할 수 없습니다.');
+        }
+        const resizedPhoto = await resizePhotoForApi(activePhotoFile);
+        if (requestId !== tryOnRequestId) return null;
+        const imageData = await blobToDataUrl(resizedPhoto.blob);
+        if (requestId !== tryOnRequestId) return null;
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        tryOnController = controller;
+        const profile = {
+          height: state.height,
+          weight: state.weight,
+          gender: state.gender,
+          fit: state.fit,
+          bodyShape: getBodyShape(),
+          goals: state.goals
+        };
+        const selectedOutfit = {
+          id: outfit.id,
+          name: outfit.name,
+          description: personalizedDescription(outfit),
+          stylingTip: outfit.stylingTip,
+          products: getOutfitProducts(outfit).map(({ name, description }) => ({ name, description }))
+        };
+        const options = {
+          styleMood: state.styleMood,
+          colorPalette: state.styleColor,
+          details: state.styleDetails,
+          fit: state.fit,
+          bodyGoals: state.goals
+        };
+        const imageInfo = {
+          originalName: activePhotoFile.name || 'fitter-photo.jpg',
+          originalMimeType: activePhotoFile.type || 'image/jpeg',
+          originalWidth: resizedPhoto.originalWidth,
+          originalHeight: resizedPhoto.originalHeight,
+          width: resizedPhoto.width,
+          height: resizedPhoto.height,
+          mimeType: resizedPhoto.mimeType
+        };
+        const requestOptions = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            lookTitle: outfit.name,
+            prompt,
+            imageData,
+            profile,
+            outfit: selectedOutfit,
+            options,
+            imageInfo
+          })
+        };
+        if (controller) requestOptions.signal = controller.signal;
+        const timeoutId = controller
+          ? window.setTimeout(() => controller.abort(), AI_CONFIG.timeoutMs)
+          : null;
+        try {
+          const response = await fetch(endpoint, requestOptions);
+          if (!response.ok) throw new Error(`이미지 생성 API 응답 오류 (${response.status})`);
+          const result = await response.json();
+          if (requestId !== tryOnRequestId) return null;
+          return getImageFromApiResponse(result, endpoint);
+        } finally {
+          if (timeoutId !== null) window.clearTimeout(timeoutId);
+          if (tryOnController === controller) tryOnController = null;
+        }
+      }
+
+      function updateTryOnResult(outfit, requestApi = false) {
+        if (!outfit) return;
+        const requestId = ++tryOnRequestId;
+        if (tryOnController) tryOnController.abort();
+        tryOnController = null;
+        if (!requestApi) setTryOnGenerationLoading(false);
+        const prompt = updateTryOnCopy(outfit);
+        const restoredLook = !requestApi &&
+          state.generatedLook &&
+          state.generatedLook.outfitId === outfit.id &&
+          state.generatedLook.prompt === prompt
+          ? state.generatedLook
+          : null;
+        if (state.generatedLook && !restoredLook) {
+          state.generatedLook = null;
+          saveState();
+        }
+        if (requestApi) {
+          state.generatedLook = null;
+          saveState();
+        }
+        if (tryOnResultImage) {
+          tryOnResultImage.src = restoredLook?.imageUrl || activePhotoUrl || samplePhoto;
+          tryOnResultImage.alt = restoredLook?.imageUrl
+            ? `${outfit.name} AI 가상 착장 결과`
+            : state.photoSource === 'upload'
+              ? `업로드한 사진과 ${outfit.name} 데모 착장 미리보기`
+              : `샘플 사진과 ${outfit.name} 데모 착장 미리보기`;
+        }
+        tryOnMode = restoredLook?.imageUrl ? 'api' : 'demo';
+        hasTryOnPreview = true;
+        renderTryOnProducts(outfit);
+
+        if (!requestApi) {
+          if (tryOnGenerationStatus) {
+            tryOnGenerationStatus.textContent = restoredLook?.imageUrl
+              ? '최근 AI 생성 이미지를 복원했어요.'
+              : restoredLook?.inlineResult
+                ? '최근 생성 기록은 복원했지만 이미지 데이터는 저장하지 않아 데모 미리보기를 표시합니다.'
+                : state.photoSource === 'upload' && !activePhotoFile
+                  ? '최근 추천은 복원했지만 업로드 사진은 저장하지 않았어요. 샘플 사진을 이용한 데모 미리보기입니다.'
+                  : '선택한 사진과 스타일 옵션을 반영한 데모 미리보기입니다.';
+          }
+          return;
+        }
+        if (!AI_CONFIG.tryOnEndpoint.trim()) {
+          setTryOnGenerationLoading(false);
+          if (tryOnGenerationStatus) {
+            tryOnGenerationStatus.textContent = '이미지 생성 API가 연결되지 않아 선택한 스타일 옵션의 데모 미리보기를 표시합니다.';
+          }
+          return;
+        }
+        if (!activePhotoFile) {
+          setTryOnGenerationLoading(false);
+          if (tryOnGenerationStatus) {
+            tryOnGenerationStatus.textContent = state.photoSource === 'upload'
+              ? '저장된 추천은 복원했지만 업로드 사진은 개인정보 보호를 위해 저장하지 않았습니다. 사진을 다시 올리면 실제 가상 피팅을 요청할 수 있어요.'
+              : '샘플 사진은 데모 전용입니다. 실제 AI 이미지 생성에는 사진을 업로드해 주세요.';
+          }
+          return;
+        }
+        let endpoint;
+        try {
+          endpoint = getSafeApiEndpoint(AI_CONFIG.tryOnEndpoint);
+        } catch (error) {
+          setTryOnGenerationLoading(false);
+          if (tryOnGenerationStatus) tryOnGenerationStatus.textContent = `${error.message} 데모 미리보기를 표시합니다.`;
+          return;
+        }
+        setTryOnGenerationLoading(true);
+        if (tryOnGenerationStatus) tryOnGenerationStatus.textContent = '사진을 안전하게 조정하고 선택한 스타일로 이미지를 생성하고 있어요.';
+        requestTryOnImage(endpoint, outfit, prompt, requestId)
+          .then(async (imageUrl) => {
+            if (!imageUrl || requestId !== tryOnRequestId) return;
+            await verifyGeneratedImage(imageUrl);
+            if (requestId !== tryOnRequestId) return;
+            if (tryOnResultImage) {
+              tryOnResultImage.src = imageUrl;
+              tryOnResultImage.alt = `${outfit.name} AI 가상 착장 결과`;
+            }
+            const inlineResult = imageUrl.startsWith('data:');
+            state.generatedLook = {
+              outfitId: outfit.id,
+              prompt,
+              imageUrl: inlineResult ? null : imageUrl,
+              inlineResult,
+              generatedAt: Date.now()
+            };
+            saveState();
+            tryOnMode = 'api';
+            if (tryOnGenerationStatus) tryOnGenerationStatus.textContent = 'AI 가상 착장 결과를 표시하고 있습니다.';
+          })
+          .catch((error) => {
+            if (requestId !== tryOnRequestId) return;
+            if (tryOnGenerationStatus) tryOnGenerationStatus.textContent = '이미지 생성 API에 연결하지 못해 데모 미리보기를 표시합니다.';
+            showToast(error.name === 'AbortError'
+              ? '이미지 생성 시간이 초과되어 옵션 기반 데모 미리보기로 전환했습니다.'
+              : '이미지 생성에 실패해 옵션 기반 데모 미리보기로 전환했습니다.');
+          })
+          .finally(() => {
+            if (requestId === tryOnRequestId) setTryOnGenerationLoading(false);
+          });
+      }
+
+      function renderTryOnProducts(outfit) {
+        if (!tryOnProductList) return;
+        tryOnProductList.replaceChildren();
+        getOutfitProducts(outfit).forEach((product) => {
+          const card = document.createElement('article');
+          card.className = 'flex flex-col gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface p-gutter-md';
+          const image = document.createElement('img');
+          image.className = 'aspect-[4/3] w-full rounded-md bg-light-surface-container-low object-cover';
+          image.alt = `${product.name} 상품 이미지`;
+          const imageStatus = document.createElement('p');
+          imageStatus.className = 'font-label text-label-sm text-light-on-surface-variant';
+          imageStatus.setAttribute('role', 'status');
+          const fallbackImage = outfitPreviewImages[outfit.id] || samplePhoto;
+          attachProductImage(image, imageStatus, product, outfit, fallbackImage);
+          const name = document.createElement('h4');
+          name.className = 'font-label text-label-sm text-light-on-surface';
+          name.textContent = product.name;
+          const price = document.createElement('p');
+          price.className = 'font-mono text-mono-sm text-light-primary';
+          price.textContent = formatPrice(product.price);
+          const description = document.createElement('p');
+          description.className = 'font-body text-body-md text-light-on-surface-variant';
+          description.textContent = product.description;
+          const fitNote = document.createElement('p');
+          fitNote.className = 'font-label text-label-sm text-light-on-surface-variant';
+          fitNote.textContent = `핏 메모: ${product.fitNote}`;
+          const shopButton = document.createElement('button');
+          shopButton.type = 'button';
+          shopButton.dataset.shopProductId = product.id;
+          shopButton.className = 'mt-gutter-xs inline-flex w-fit items-center gap-gutter-xs rounded-full bg-light-surface-container-low px-gutter-md py-gutter-xs font-label text-label-sm text-light-primary hover:bg-light-surface-container';
+          shopButton.textContent = getSafeShopUrl(product) ? '상품 보러가기 ↗' : '구매 링크 준비 중';
+          card.append(image, imageStatus, name, price, description, fitNote, shopButton);
+          tryOnProductList.append(card);
+        });
+      }
+
+      function getProductImageCacheKey(product, outfit) {
+        return JSON.stringify([
+          product.id,
+          outfit?.id || '',
+          state.fit,
+          state.styleMood,
+          state.styleColor,
+          state.styleDetails,
+          state.height,
+          state.weight,
+          state.gender,
+          state.goals
+        ]);
+      }
+
+      function requestProductImage(product, outfit) {
+        if (typeof product?.image === 'string' && product.image) {
+          return verifyGeneratedImage(product.image).then(() => product.image);
+        }
+        if (!AI_CONFIG.productImageEndpoint.trim()) {
+          return Promise.reject(new Error('상품 이미지 API가 설정되지 않았습니다.'));
+        }
+        const cacheKey = getProductImageCacheKey(product, outfit);
+        const cachedRequest = productImageCache.get(cacheKey);
+        if (cachedRequest) return cachedRequest;
+        const request = (async () => {
+          if (typeof fetch !== 'function') throw new Error('이 브라우저에서는 상품 이미지 API를 사용할 수 없습니다.');
+          const endpoint = getSafeApiEndpoint(AI_CONFIG.productImageEndpoint);
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+          const timeoutId = controller
+            ? window.setTimeout(() => controller.abort(), AI_CONFIG.timeoutMs)
+            : null;
+          const prompt = [
+            `의류 상품의 사실적인 단독 상품 사진을 생성해 주세요.`,
+            `상품명: ${product.name}. 특징: ${product.description}.`,
+            `스타일 무드: ${state.styleMood}. 색상 톤: ${state.styleColor}.`,
+            `핏: ${state.fit}. 추가 요청: ${state.styleDetails || '없음'}.`,
+            `코디 맥락: ${outfit?.name || '개별 상품'}. 글자, 워터마크, 임의 로고는 넣지 마세요.`
+          ].join(' ');
+          try {
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                product: {
+                  id: product.id,
+                  name: product.name,
+                  description: product.description,
+                  price: product.price,
+                  fitNote: product.fitNote
+                },
+                outfit: outfit ? { id: outfit.id, name: outfit.name } : null,
+                profile: {
+                  height: state.height,
+                  weight: state.weight,
+                  gender: state.gender,
+                  fit: state.fit,
+                  bodyShape: getBodyShape(),
+                  goals: state.goals
+                },
+                options: {
+                  styleMood: state.styleMood,
+                  colorPalette: state.styleColor,
+                  details: state.styleDetails
+                },
+                prompt
+              }),
+              ...(controller ? { signal: controller.signal } : {})
+            });
+            if (!response.ok) throw new Error(`상품 이미지 API 응답 오류 (${response.status})`);
+            const imageUrl = getImageFromApiResponse(await response.json(), endpoint);
+            await verifyGeneratedImage(imageUrl);
+            return imageUrl;
+          } finally {
+            if (timeoutId !== null) window.clearTimeout(timeoutId);
+          }
+        })();
+        productImageCache.set(cacheKey, request);
+        request.then(undefined, () => {
+          if (productImageCache.get(cacheKey) === request) productImageCache.delete(cacheKey);
+        });
+        return request;
+      }
+
+      function attachProductImage(image, status, product, outfit, fallbackImage) {
+        status.textContent = '상품 이미지 요청을 준비하고 있어요…';
+        window.setTimeout(() => {
+          if (!image.isConnected || !status.isConnected) return;
+          status.textContent = '상품 이미지 생성 중…';
+          requestProductImage(product, outfit)
+            .then((imageUrl) => {
+              if (!image.isConnected) return;
+              image.src = imageUrl;
+              image.alt = `${product.name} AI 상품 이미지`;
+              status.hidden = true;
+            })
+            .catch(() => {
+              if (!image.isConnected || !status.isConnected) return;
+              image.src = fallbackImage;
+              status.textContent = '상품 이미지 API에 연결하지 못해 참고 이미지를 표시합니다.';
+            });
+        }, AI_CONFIG.productImageDelayMs);
+      }
+
+      function matchingRate(outfit) {
+        if (Number.isFinite(outfit?.apiMatchRate)) return Math.max(45, Math.min(98, outfit.apiMatchRate));
+        let score = 64;
+        score += outfit.genders.includes(state.gender) ? 8 : -4;
+        score += outfit.fits.includes(state.fit) ? 10 : -7;
+        score += getOutfitBudget(outfit) === state.budget ? 7 : -4;
+        score += state.goals.filter((goal) => outfit.goals.includes(goal)).length * 3;
+        score += outfit.bodyTypes.includes(getBodyShape()) ? 6 : -3;
+        score += state.height >= outfit.heightRange[0] && state.height <= outfit.heightRange[1] ? 4 : -2;
+        score += Number.isFinite(outfit.personalizedBonus) ? outfit.personalizedBonus : 0;
+        return Math.max(45, Math.min(score, 98));
+      }
+
+      function getBestMatchingOutfit() {
+        return outfits
+          .filter((outfit) => state.filter === '전체' || outfit.category === state.filter || outfit.tags.includes(state.filter))
+          .sort((a, b) => matchingRate(b) - matchingRate(a))[0] || outfits[0] || null;
+      }
+
+      function navigateFromTopMenu(action) {
+        if (action === 'curated-looks') {
+          recommendationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        if (action === 'shop-items') {
+          const outfit = getBestMatchingOutfit();
+          if (outfit && outfitDialog && typeof outfitDialog.showModal === 'function') {
+            openOutfitDetails(outfit);
+            return;
+          }
+          recommendationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('추천 코디에서 상품 상세를 확인해 주세요.');
+        }
+      }
+
+      function personalizedDescription(outfit) {
+        if (outfit.recommendationSource === 'api') return outfit.description;
+        const matchedGoals = state.goals.filter((goal) => outfit.goals.includes(goal));
+        const focus = matchedGoals.length ? `${matchedGoals.join(', ')}에 초점을 맞춰` : '선택한 실루엣을 기준으로';
+        const proportionTip = state.height < 160
+          ? '상하의 톤을 연결해 세로 비율을 살렸어요.'
+          : state.height >= 180
+            ? '레이어드의 균형을 살려 길고 시원한 실루엣을 연출했어요.'
+            : '상·하의 균형을 고려해 자연스러운 비율을 완성했어요.';
+        return `${outfit.description} ${state.fit} 선호와 ${getBodyShape()}을 반영해 ${focus} 스타일링했어요. ${proportionTip}`;
+      }
+
+      function formatPrice(price) {
+        return Number.isFinite(price) ? `${new Intl.NumberFormat('ko-KR').format(price)}원` : '가격 정보 확인 필요';
+      }
+
+      function getOutfitTotalPrice(outfit) {
+        const outfitProducts = getOutfitProducts(outfit);
+        if (!outfitProducts.length || outfitProducts.some((product) => !Number.isFinite(product.price) || product.price < 0)) return null;
+        return outfitProducts.reduce((total, product) => total + product.price, 0);
+      }
+
+      function getOutfitBudget(outfit) {
+        const total = getOutfitTotalPrice(outfit);
+        if (total === null) return null;
+        if (total <= 200000) return '20만원 이하';
+        if (total < 500000) return '20–50만원대';
+        return '50만원 이상';
+      }
+
+      function hashString(value) {
+        let hash = 2166136261;
+        for (let index = 0; index < value.length; index += 1) {
+          hash ^= value.charCodeAt(index);
+          hash = Math.imul(hash, 16777619);
+        }
+        return hash >>> 0;
+      }
+
+      function seededRandom(seed) {
+        let value = seed || 1;
+        return () => {
+          value = (value + 0x6D2B79F5) | 0;
+          let result = value;
+          result = Math.imul(result ^ (result >>> 15), result | 1);
+          result ^= result + Math.imul(result ^ (result >>> 7), result | 61);
+          return ((result ^ (result >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function createRecommendationSeed() {
+        return hashString(JSON.stringify({
+          height: state.height,
+          weight: state.weight,
+          gender: state.gender,
+          fit: state.fit,
+          budget: state.budget,
+          goals: [...state.goals].sort(),
+          styleMood: state.styleMood,
+          styleColor: state.styleColor,
+          styleDetails: state.styleDetails,
+          photoFingerprint: state.photoFingerprint || state.photoSource || 'no-photo',
+          analysisRevision: state.analysisRevision
+        }));
+      }
+
+      function createPersonalizedOutfits() {
+        if (state.height === null || state.weight === null) return [...outfitTemplates];
+        const seed = createRecommendationSeed();
+        const random = seededRandom(seed);
+        const moodPrefixes = {
+          '미니멀하고 정돈된': ['간결한', '정돈된', '균형 잡힌', '가벼운'],
+          '클래식하고 단정한': ['클래식한', '차분한', '단정한', '세련된'],
+          '편안한 스트리트': ['감각적인', '자유로운', '선명한', '쿨한'],
+          '부드럽고 로맨틱한': ['부드러운', '산뜻한', '자연스러운', '섬세한'],
+          '선명하고 대담한': ['대담한', '감각적인', '선명한', '개성 있는']
+        };
+        const colorLabels = {
+          '웜 뉴트럴': '웜 뉴트럴',
+          '쿨 모노톤': '쿨 모노톤',
+          '어스 톤': '어스 톤',
+          '파스텔 포인트': '파스텔 포인트',
+          '선명한 원색 포인트': '선명한 컬러 포인트',
+          '자유 색상': '선호 컬러'
+        };
+        const productPairs = {
+          데일리: [['daily-shirt', 'daily-denim'], ['soft-knit', 'soft-chino'], ['weekend-sweat', 'weekend-pants']],
+          오피스: [['office-jacket', 'office-trousers'], ['smart-knit', 'smart-pants'], ['formal-blazer', 'formal-slacks']],
+          캐주얼: [['soft-knit', 'soft-chino'], ['weekend-sweat', 'weekend-pants'], ['daily-shirt', 'daily-denim']],
+          포멀: [['formal-blazer', 'formal-slacks'], ['office-jacket', 'office-trousers'], ['smart-knit', 'smart-pants']]
+        };
+        const prefixes = moodPrefixes[state.styleMood] || ['개인 맞춤', '조화로운', '감각적인', '자연스러운'];
+        const colorLabel = colorLabels[state.styleColor] || state.styleColor;
+        const detailSuffix = state.styleDetails ? ` 추가 요청 “${state.styleDetails}”을 반영했어요.` : '';
+        const candidates = outfitTemplates.map((template) => {
+          const templateCopy = {
+            ...template,
+            tags: [...template.tags],
+            genders: [...template.genders],
+            fits: [...template.fits],
+            goals: [...template.goals],
+            bodyTypes: [...template.bodyTypes],
+            heightRange: [...template.heightRange],
+            productIds: [...template.productIds]
+          };
+          const category = template.category;
+          const pairOptions = productPairs[category] || productPairs.데일리;
+          const matchingPairs = pairOptions.filter((productIds) => getOutfitBudget({ productIds }) === state.budget);
+          const chosenPairs = matchingPairs.length ? matchingPairs : pairOptions;
+          templateCopy.productIds = [...chosenPairs[Math.floor(random() * chosenPairs.length)]];
+          templateCopy.personalizedBonus = Math.floor(random() * 9) - 4;
+          const prefix = prefixes[Math.floor(random() * prefixes.length)];
+          templateCopy.id = `look-${seed.toString(36)}-${template.id}`;
+          templateCopy.templateId = template.id;
+          templateCopy.name = `${prefix} ${colorLabel} ${template.category} · ${template.name.split(' ').slice(-1)[0]}`;
+          templateCopy.description = `${template.description} ${state.styleMood} 무드와 ${colorLabel}을 반영한 개인 맞춤 스타일입니다.${detailSuffix}`;
+          templateCopy.proportion = `${getProportionInsight()} ${template.proportion}`;
+          templateCopy.stylingTip = `${getRecommendedSilhouette()}을 중심으로 ${template.stylingTip}`;
+          return templateCopy;
+        });
+        const ranked = candidates
+          .map((outfit) => {
+            const moodBonus = state.styleMood === '미니멀하고 정돈된' && outfit.category === '오피스' ? 5
+              : state.styleMood === '편안한 스트리트' && outfit.category === '캐주얼' ? 5
+                : state.styleMood === '클래식하고 단정한' && outfit.category === '포멀' ? 4
+                  : state.styleMood === '부드럽고 로맨틱한' && outfit.category === '데일리' ? 4
+                  : 0;
+            return { outfit, score: matchingRate(outfit) + moodBonus + random() * 14 };
+          })
+          .sort((left, right) => right.score - left.score);
+        const selected = [];
+        const seenCategories = new Set();
+        ranked.forEach(({ outfit }) => {
+          if (!seenCategories.has(outfit.category) && selected.length < 4) {
+            seenCategories.add(outfit.category);
+            selected.push(outfit);
+          }
+        });
+        return selected;
+      }
+
+      function safeRecommendationText(value, fallback, maxLength = 1800) {
+        if (typeof value !== 'string') return fallback;
+        const text = value
+          .replace(/[\u0000-\u0009\u000b\u000c\u000e-\u001f\u007f]/g, ' ')
+          .replace(/\r\n?/g, '\n')
+          .trim()
+          .slice(0, maxLength);
+        return text || fallback;
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (character) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[character]);
+      }
+
+      function clearApiProducts() {
+        for (let index = products.length - 1; index >= 0; index -= 1) {
+          if (products[index].recommendationSource === 'api') products.splice(index, 1);
+        }
+      }
+
+      function normalizeApiRecommendations(result, seed) {
+        const rawLooks = Array.isArray(result?.looks) ? result.looks
+          : Array.isArray(result?.recommendations) ? result.recommendations
+            : null;
+        if (!rawLooks || !rawLooks.length) return null;
+        const validGenders = ['남성복 기준', '여성복 기준', '유니섹스'];
+        const validFits = ['슬림 핏', '스탠다드 핏', '릴랙스 오버핏'];
+        const validGoals = Array.from(document.querySelectorAll('.multi-chip')).map((chip) => chip.textContent.trim());
+        const validBodyTypes = ['슬림한 체형', '균형 잡힌 체형', '편안한 여유 핏이 잘 어울리는 체형'];
+        const makeProduct = (rawProduct, outfitIndex, productIndex) => {
+          if (typeof rawProduct === 'string') return products.find((product) => product.id === rawProduct)?.id || null;
+          if (!rawProduct || typeof rawProduct !== 'object') return null;
+          const existing = typeof rawProduct.id === 'string' ? products.find((product) => product.id === rawProduct.id) : null;
+          if (existing) return existing.id;
+          const name = safeRecommendationText(rawProduct.name, '', 100);
+          const price = Number(rawProduct.price);
+          if (!name || !Number.isFinite(price) || price < 0) return null;
+          const productId = `api-${seed.toString(36)}-${outfitIndex}-${productIndex}`;
+          let productUrl = typeof rawProduct.url === 'string' ? rawProduct.url.trim() : '';
+          if (productUrl && !getSafeShopUrl({ url: productUrl })) productUrl = '';
+          const generatedProduct = {
+            id: productId,
+            name,
+            price,
+            description: safeRecommendationText(rawProduct.description, '추천 코디 구성 상품입니다.', 180),
+            fitNote: safeRecommendationText(rawProduct.fitNote, '선택한 핏 옵션을 기준으로 참고해 주세요.', 120),
+            url: productUrl,
+            image: '',
+            recommendationSource: 'api'
+          };
+          if (typeof rawProduct.imageUrl === 'string' && rawProduct.imageUrl.trim()) {
+            try {
+              generatedProduct.image = getSafeGeneratedImageUrl(rawProduct.imageUrl, window.location.href);
+            } catch (error) {
+              generatedProduct.image = '';
+            }
+          }
+          products.push(generatedProduct);
+          return productId;
+        };
+        const normalized = rawLooks.slice(0, 6).map((rawLook, index) => {
+          if (!rawLook || typeof rawLook !== 'object') return null;
+          const template = outfitTemplates[index % outfitTemplates.length];
+          const rawProducts = Array.isArray(rawLook.products) ? rawLook.products : [];
+          const productIdsFromApi = Array.isArray(rawLook.productIds) ? rawLook.productIds : [];
+          const productIds = (rawProducts.length ? rawProducts : productIdsFromApi)
+            .slice(0, 6)
+            .map((product, productIndex) => makeProduct(product, index, productIndex))
+            .filter(Boolean);
+          const fallbackProductIds = productIds.length ? productIds : [...template.productIds];
+          const rawHeightRange = Array.isArray(rawLook.heightRange) ? rawLook.heightRange.map(Number) : template.heightRange;
+          const heightRange = rawHeightRange.length === 2 &&
+            rawHeightRange.every((height) => Number.isFinite(height) && height >= 140 && height <= 210)
+            ? [Math.min(...rawHeightRange), Math.max(...rawHeightRange)]
+            : [...template.heightRange];
+          const rawMatchRate = Number(rawLook.matchRate ?? rawLook.matchingRate);
+          const category = safeRecommendationText(rawLook.category, template.category, 40);
+          return {
+            ...template,
+            id: `api-look-${seed.toString(36)}-${index}`,
+            templateId: template.id,
+            name: safeRecommendationText(rawLook.name, template.name, 100),
+            category: ['데일리', '오피스', '캐주얼', '포멀'].includes(category) ? category : template.category,
+            tags: Array.isArray(rawLook.tags)
+              ? rawLook.tags.slice(0, 5).map((tag) => safeRecommendationText(tag, '', 32)).filter(Boolean)
+              : [...template.tags],
+            description: safeRecommendationText(rawLook.description, template.description),
+            proportion: safeRecommendationText(rawLook.proportion, getProportionInsight()),
+            stylingTip: safeRecommendationText(rawLook.stylingTip, getRecommendedSilhouette()),
+            genders: Array.isArray(rawLook.genders) ? rawLook.genders.filter((gender) => validGenders.includes(gender)) : [...template.genders],
+            fits: Array.isArray(rawLook.fits) ? rawLook.fits.filter((fit) => validFits.includes(fit)) : [...template.fits],
+            goals: Array.isArray(rawLook.goals) ? rawLook.goals.filter((goal) => validGoals.includes(goal)) : [...template.goals],
+            bodyTypes: Array.isArray(rawLook.bodyTypes) ? rawLook.bodyTypes.filter((bodyType) => validBodyTypes.includes(bodyType)) : [...template.bodyTypes],
+            heightRange,
+            productIds: fallbackProductIds,
+            apiMatchRate: Number.isFinite(rawMatchRate) ? Math.max(45, Math.min(98, rawMatchRate)) : undefined,
+            recommendationSource: 'api'
+          };
+        }).filter(Boolean);
+        let recommendations = normalized;
+        if (recommendations.length && recommendations.length < 3) {
+          const usedTemplates = new Set(recommendations.map((outfit) => outfit.templateId));
+          const supplements = createPersonalizedOutfits()
+            .filter((outfit) => !usedTemplates.has(outfit.templateId))
+            .slice(0, 3 - recommendations.length);
+          recommendations = [...recommendations, ...supplements];
+        }
+        if (
+          recommendations.length >= 3 &&
+          (state.filter === '전체' || recommendations.some((outfit) => outfit.category === state.filter || outfit.tags.includes(state.filter)))
+        ) return recommendations;
+        clearApiProducts();
+        return null;
+      }
+
+      async function requestStyleRecommendations(requestId) {
+        const endpoint = ANALYZE_ENDPOINT;
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        recommendationController = controller;
+        const profile = {
+          height: state.height,
+          weight: state.weight,
+          gender: state.gender,
+          fit: state.fit,
+          budget: state.budget,
+          bodyShape: getBodyShape(),
+          goals: state.goals,
+          photo: state.photoMetadata
+        };
+        const options = {
+          styleMood: state.styleMood,
+          colorPalette: state.styleColor,
+          details: state.styleDetails,
+          filter: state.filter,
+          seed: createRecommendationSeed(),
+          analysisRevision: state.analysisRevision
+        };
+        const requestBody = { profile, options };
+        if (activePhotoFile && state.photoSource === 'upload') {
+          const resizedPhoto = await resizePhotoForApi(activePhotoFile);
+          if (requestId !== recommendationRequestId) return null;
+          requestBody.photoData = await blobToDataUrl(resizedPhoto.blob);
+          requestBody.imageInfo = {
+            ...state.photoMetadata,
+            originalWidth: resizedPhoto.originalWidth,
+            originalHeight: resizedPhoto.originalHeight,
+            width: resizedPhoto.width,
+            height: resizedPhoto.height,
+            mimeType: resizedPhoto.mimeType
+          };
+        }
+        if (requestId !== recommendationRequestId) return null;
+        const requestOptions = {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(requestBody)
+        };
+        if (controller) requestOptions.signal = controller.signal;
+        const timeoutId = controller ? window.setTimeout(() => controller.abort(), AI_CONFIG.timeoutMs) : null;
+        try {
+          const response = await fetch(endpoint, requestOptions);
+          const result = await response.json();
+          if (!response.ok || result?.ok === false) {
+            throw new Error(result?.error || `AI 분석 API 응답 오류 (${response.status})`);
+          }
+          if (requestId !== recommendationRequestId) return null;
+          const looks = normalizeApiRecommendations(result, createRecommendationSeed());
+          if (!looks) throw new Error('AI 분석 API 결과에 유효한 코디가 없습니다.');
+          return { looks, analysis: result.analysis || null };
+        } finally {
+          if (timeoutId !== null) window.clearTimeout(timeoutId);
+          if (recommendationController === controller) recommendationController = null;
+        }
+      }
+
+      function cancelRecommendationRequest() {
+        recommendationRequestId += 1;
+        if (recommendationController) recommendationController.abort();
+        recommendationController = null;
+        if (isGeneratingRecommendations) setRecommendationLoading(false);
+      }
+
+      function setRecommendationLoading(loading) {
+        isGeneratingRecommendations = loading;
+        const submitButton = form.querySelector('button[type="submit"]');
+        const submitLabel = submitButton?.querySelector('[data-design-text-token="label-lg"]');
+        if (submitButton && analysisTimer === null) {
+          const busy = loading || isGeneratingLook;
+          submitButton.disabled = busy;
+          if (submitLabel) {
+            submitLabel.textContent = loading
+              ? '개인 맞춤 코디를 찾고 있어요…'
+              : isGeneratingLook
+                ? '이미지 생성 중…'
+                : 'AI 체형 분석 및 코디 추천';
+          }
+        }
+        if (tryOnGenerationButton) tryOnGenerationButton.disabled = loading || isGeneratingLook;
+      }
+
+      function getOutfitProductSummary(outfit) {
+        return getOutfitProducts(outfit)
+          .map((product) => `${product.name} · ${formatPrice(product.price)}`)
+          .join(' / ');
+      }
+
+      function renderRecommendations({ requestApi = false } = {}) {
+        const previousSelectedOutfit = state.selectedOutfit;
+        const filtered = outfits
+          .filter((outfit) => state.filter === '전체' || outfit.category === state.filter || outfit.tags.includes(state.filter))
+          .sort((a, b) => matchingRate(b) - matchingRate(a));
+        const selectedOutfit = filtered.find((outfit) => outfit.id === state.selectedOutfit) || filtered[0] || null;
+        state.selectedOutfit = selectedOutfit ? selectedOutfit.id : null;
+        const shapeText = getBodyShape();
+        const goalsText = state.goals.length ? ` · ${state.goals.join(', ')} 중심` : '';
+        recommendationSummary.textContent = `${state.height} cm · ${state.weight} kg · ${shapeText} · ${state.gender} · ${state.fit} · ${state.budget}${goalsText} · ${state.styleMood} · ${state.styleColor}${state.styleDetails ? ` · ${state.styleDetails}` : ''} 기준으로 골랐어요.`;
+        renderBodyAnalysisSummary(selectedOutfit);
+        recommendationList.replaceChildren();
+        if (!filtered.length) {
+          recommendationList.innerHTML = `
+            <div class="col-span-full flex flex-col items-center gap-gutter-sm rounded-md bg-light-surface-container-low p-gutter-lg text-center">
+              <p class="font-body text-body-md text-light-on-surface-variant">선택한 필터에 해당하는 코디가 없습니다. 전체 코디를 확인해 보세요.</p>
+              <button type="button" data-show-all-recommendations class="rounded-full bg-light-primary px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-primary hover:bg-light-primary-container">전체 보기</button>
+            </div>`;
+          recommendationFeedback.textContent = '조건에 맞는 코디가 없습니다.';
+          tryOnProductList?.replaceChildren();
+          if (tryOnGenerationStatus) tryOnGenerationStatus.textContent = '선택한 조건에 맞는 코디가 없어 착장 미리보기를 표시할 수 없습니다.';
+          return;
+        }
+        filtered.forEach((outfit, index) => {
+          const card = document.createElement('article');
+          card.className = 'flex flex-col gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg';
+          card.dataset.outfitId = outfit.id;
+          const tags = [outfit.category, ...outfit.tags].filter((tag, position, list) => list.indexOf(tag) === position);
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div><p class="font-label text-label-sm text-light-primary">${escapeHtml(tags.join(' · '))}</p><h3 class="mt-gutter-xs font-title text-title-lg">${escapeHtml(outfit.name)}</h3></div>
+              <span class="shrink-0 rounded-full bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm">${matchingRate(outfit)}%</span>
+            </div>
+            <p class="whitespace-pre-line leading-relaxed font-body text-body-md text-light-on-surface-variant">${escapeHtml(personalizedDescription(outfit))}</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant">어울리는 조건: ${escapeHtml(outfit.bodyTypes.join(' · '))} · 키 ${outfit.heightRange[0]}–${outfit.heightRange[1]} cm</p>
+            <button type="button" data-outfit-id="${outfit.id}" class="outfit-detail mt-auto inline-flex w-fit items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-primary hover:bg-light-surface-container-low">코디 자세히 보기 <span aria-hidden="true">→</span></button>`;
+          const productSummary = document.createElement('p');
+          productSummary.className = 'font-label text-label-sm text-light-on-surface';
+          productSummary.textContent = `연관 상품: ${getOutfitProductSummary(outfit) || '상품 정보 준비 중'}`;
+          const productTotal = document.createElement('p');
+          productTotal.className = 'font-mono text-mono-sm text-light-primary';
+          productTotal.textContent = `상품 합계: ${formatPrice(getOutfitTotalPrice(outfit))}`;
+          card.insertBefore(productSummary, card.querySelector('.outfit-detail'));
+          card.insertBefore(productTotal, card.querySelector('.outfit-detail'));
+          if (state.selectedOutfit === outfit.id) card.classList.add('ring-2', 'ring-light-primary');
+          if (index === 0) card.dataset.topMatch = 'true';
+          recommendationList.append(card);
+        });
+        if (selectedOutfit) {
+          if (previousSelectedOutfit !== selectedOutfit.id || requestApi || !hasTryOnPreview) {
+            updateTryOnResult(selectedOutfit);
+          } else {
+            updateTryOnCopy(selectedOutfit);
+            renderTryOnProducts(selectedOutfit);
+          }
+        }
+        if (previousSelectedOutfit !== state.selectedOutfit) saveState();
+        recommendationFeedback.textContent = `${filtered.length}개의 코디를 찾았어요. 매칭률은 참고용으로 제공됩니다.`;
+      }
+
+      function getOutfitProducts(outfit) {
+        if (!outfit || !Array.isArray(outfit.productIds)) return [];
+        return outfit.productIds
+          .map((productId) => products.find((product) => product.id === productId))
+          .filter(Boolean);
+      }
+
+      function getSafeShopUrl(product) {
+        if (!product || typeof product.url !== 'string' || !product.url.trim()) return null;
+        try {
+          const url = new URL(product.url);
+          const hostname = url.hostname.toLowerCase();
+          const hasLoginRoute = /(?:^|[/.?&=_-])(login|log-in|signin|sign-in|auth|oauth)(?:$|[/.?&=_-])/i.test(`${url.pathname}${url.search}`);
+          if (
+            url.protocol !== 'https:' ||
+            url.origin === window.location.origin ||
+            url.username ||
+            url.password ||
+            /(^|\.)naver\./i.test(hostname) ||
+            /^(login|signin|auth)\./i.test(hostname) ||
+            hasLoginRoute
+          ) return null;
+          return url.href;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function openProductShop(product) {
+        const url = getSafeShopUrl(product);
+        if (!url) {
+          const hasConfiguredUrl = typeof product?.url === 'string' && product.url.trim().length > 0;
+          const message = hasConfiguredUrl
+            ? `${product.name}의 쇼핑몰 주소를 열 수 없습니다. 로그인 없이 열리는 HTTPS 상품 페이지 주소인지 확인해 주세요.`
+            : `${product?.name || '이 상품'}의 쇼핑몰 링크는 아직 준비 중입니다. 등록 후 다시 이용해 주세요.`;
+          if (outfitProductFeedback) outfitProductFeedback.textContent = message;
+          showToast(message);
+          return;
+        }
+        if (typeof window.open !== 'function') {
+          showToast('이 브라우저에서는 새 탭을 열 수 없습니다.');
+          return;
+        }
+        try {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        } catch (error) {
+          showToast('쇼핑몰 페이지를 열지 못했습니다. 링크를 다시 확인해 주세요.');
+        }
+      }
+
+      function selectProduct(product, outfit) {
+        state.selectedProduct = product.id;
+        if (outfitProductFeedback) {
+          outfitProductFeedback.textContent = `${product.name} · ${formatPrice(product.price)} — ${product.description} 핏 메모: ${product.fitNote}`;
+        }
+        renderOutfitProducts(getOutfitProducts(outfit));
+        saveState();
+      }
+
+      function renderOutfitProducts(outfitProducts) {
+        if (!outfitDialogProducts) return;
+        outfitDialogProducts.replaceChildren();
+        const selectedOutfit = outfits.find((item) => item.id === state.selectedOutfit) || getBestMatchingOutfit();
+        const fallbackImage = selectedOutfit ? outfitPreviewImages[selectedOutfit.id] || samplePhoto : samplePhoto;
+        if (!Array.isArray(outfitProducts) || !outfitProducts.length) {
+          const empty = document.createElement('p');
+          empty.className = 'font-body text-body-md text-light-on-surface-variant';
+          empty.textContent = '연관 상품 정보가 아직 준비되지 않았습니다.';
+          outfitDialogProducts.append(empty);
+          return;
+        }
+        outfitProducts.forEach((product) => {
+          if (!product || typeof product.name !== 'string') return;
+          const card = document.createElement('article');
+          card.dataset.productId = product.id;
+          card.className = 'flex cursor-pointer flex-col gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md';
+          if (state.selectedProduct === product.id) card.classList.add('ring-2', 'ring-light-primary');
+
+          const image = document.createElement('img');
+          image.className = 'aspect-[4/3] w-full rounded-md bg-light-surface-container-low object-cover';
+          image.alt = `${product.name} 상품 이미지`;
+          const imageStatus = document.createElement('p');
+          imageStatus.className = 'font-label text-label-sm text-light-on-surface-variant';
+          imageStatus.setAttribute('role', 'status');
+          attachProductImage(image, imageStatus, product, selectedOutfit, fallbackImage);
+          const name = document.createElement('h4');
+          name.className = 'font-label text-label-sm text-light-on-surface';
+          name.textContent = product.name;
+          const price = document.createElement('p');
+          price.className = 'font-mono text-mono-sm text-light-primary';
+          price.textContent = formatPrice(product.price);
+          const description = document.createElement('p');
+          description.className = 'font-body text-body-md text-light-on-surface-variant';
+          description.textContent = product.description;
+          const fitNote = document.createElement('p');
+          fitNote.className = 'font-label text-label-sm text-light-on-surface-variant';
+          fitNote.textContent = `핏 메모: ${product.fitNote}`;
+          const actions = document.createElement('div');
+          actions.className = 'mt-gutter-xs flex flex-wrap items-center gap-gutter-sm';
+          const detailButton = document.createElement('button');
+          detailButton.type = 'button';
+          detailButton.className = 'select-product rounded-full border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary hover:bg-light-surface-container-low';
+          detailButton.textContent = '상품 상세 보기';
+          const shopUrl = getSafeShopUrl(product);
+          if (shopUrl) {
+            const shopLink = document.createElement('a');
+            shopLink.href = shopUrl;
+            shopLink.target = '_blank';
+            shopLink.rel = 'noopener noreferrer';
+            shopLink.className = 'font-label text-label-sm text-light-on-surface-variant underline';
+            shopLink.textContent = '상품 보러가기 ↗';
+            shopLink.setAttribute('aria-label', `${product.name} 외부 상품 페이지에서 보기 (새 탭)`);
+            actions.append(detailButton, shopLink);
+          } else {
+            const unavailable = document.createElement('button');
+            unavailable.type = 'button';
+            unavailable.dataset.shopProductId = product.id;
+            unavailable.className = 'font-label text-label-sm text-light-on-surface-variant underline';
+            unavailable.textContent = '쇼핑몰 링크 준비 중';
+            unavailable.setAttribute('aria-label', `${product.name}의 쇼핑몰 링크는 아직 준비 중`);
+            actions.append(detailButton, unavailable);
+          }
+          card.append(image, imageStatus, name, price, description, fitNote, actions);
+          outfitDialogProducts.append(card);
+        });
+      }
+
+      function openOutfitDetails(outfit) {
+        if (!outfit || !outfitDialog) return;
+        if (state.selectedOutfit !== outfit.id) state.selectedProduct = null;
+        state.selectedOutfit = outfit.id;
+        saveState();
+        renderRecommendations({ requestApi: true });
+        document.getElementById('outfit-dialog-category').textContent = `${outfit.category} 코디 · 매칭률 ${matchingRate(outfit)}%`;
+        document.getElementById('outfit-dialog-title').textContent = outfit.name;
+        document.getElementById('outfit-dialog-description').textContent = personalizedDescription(outfit);
+        document.getElementById('outfit-dialog-proportion').textContent = `비율 포인트: ${outfit.proportion}`;
+        document.getElementById('outfit-dialog-tip').textContent = `스타일링 팁: ${outfit.stylingTip}`;
+        const outfitTotal = getOutfitTotalPrice(outfit);
+        document.getElementById('outfit-dialog-items').textContent = `포함 상품: ${getOutfitProductSummary(outfit) || '상품 정보 준비 중'} · 합계 ${formatPrice(outfitTotal)}`;
+        const outfitProducts = getOutfitProducts(outfit);
+        const selectedProduct = outfitProducts.find((product) => product.id === state.selectedProduct);
+        outfitProductFeedback.textContent = selectedProduct
+          ? `${selectedProduct.name} · ${formatPrice(selectedProduct.price)} — ${selectedProduct.description} 핏 메모: ${selectedProduct.fitNote}`
+          : '상품을 선택하면 상세 설명이 여기에 표시됩니다.';
+        renderOutfitProducts(outfitProducts);
+        if (!outfitDialog.open && typeof outfitDialog.showModal === 'function') {
+          try {
+            outfitDialog.showModal();
+          } catch (error) {
+            showToast('상품 상세를 열지 못했습니다. 다시 시도해 주세요.');
+          }
+        }
+      }
+
+      async function handlePhotoFile(file) {
+        if (!file) return;
+        const validationId = ++photoValidationId;
+        if (typeof file.type !== 'string' || !file.type.startsWith('image/')) {
+          const message = '이미지 파일만 업로드할 수 있어요. 사진 파일을 선택해 주세요.';
+          if (photoUploadFeedback) photoUploadFeedback.textContent = message;
+          showToast(message);
+          photoInput.value = '';
+          return;
+        }
+        const maxPhotoSize = 10 * 1024 * 1024;
+        if (!Number.isFinite(file.size) || file.size > maxPhotoSize) {
+          const message = '사진은 10MB 이하만 업로드할 수 있어요. 더 작은 파일을 선택해 주세요.';
+          if (photoUploadFeedback) photoUploadFeedback.textContent = message;
+          showToast(message);
+          photoInput.value = '';
+          return;
+        }
+        let nextPhotoUrl;
+        let photoDimensions = null;
+        try {
+          nextPhotoUrl = URL.createObjectURL(file);
+          photoDimensions = await new Promise((resolve) => {
+            const imageProbe = new Image();
+            imageProbe.onload = () => {
+              const width = imageProbe.naturalWidth;
+              const height = imageProbe.naturalHeight;
+              if (!width || !height) {
+                resolve(null);
+                return;
+              }
+              let pixelSampleHash = '';
+              try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 8;
+                canvas.height = 8;
+                const context = canvas.getContext('2d', { willReadFrequently: true });
+                if (context) {
+                  context.drawImage(imageProbe, 0, 0, 8, 8);
+                  pixelSampleHash = hashString(Array.from(context.getImageData(0, 0, 8, 8).data).join(',')).toString(36);
+                }
+              } catch (error) {
+                pixelSampleHash = '';
+              }
+              resolve({ width, height, pixelSampleHash });
+            };
+            imageProbe.onerror = () => resolve(null);
+            imageProbe.src = nextPhotoUrl;
+          });
+        } catch (error) {
+          if (nextPhotoUrl) URL.revokeObjectURL(nextPhotoUrl);
+          if (validationId !== photoValidationId) return;
+          const message = '사진 미리보기를 열지 못했습니다. 다른 파일을 선택해 주세요.';
+          if (photoUploadFeedback) photoUploadFeedback.textContent = message;
+          showToast(message);
+          photoInput.value = '';
+          return;
+        }
+        if (validationId !== photoValidationId) {
+          URL.revokeObjectURL(nextPhotoUrl);
+          return;
+        }
+        if (!photoDimensions) {
+          URL.revokeObjectURL(nextPhotoUrl);
+          const message = '파일을 사진으로 읽을 수 없어요. 정상적인 이미지 파일을 선택해 주세요.';
+          if (photoUploadFeedback) photoUploadFeedback.textContent = message;
+          showToast(message);
+          photoInput.value = '';
+          return;
+        }
+        const previousPhotoUrl = activePhotoUrl;
+        activePhotoUrl = nextPhotoUrl;
+        activePhotoFile = file;
+        photoPreview.src = nextPhotoUrl;
+        photoName.textContent = file.name;
+        state.photoAttached = true;
+        state.photoName = file.name;
+        state.photoSource = 'upload';
+        state.photoMetadata = {
+          fileName: file.name.slice(0, 160),
+          size: file.size,
+          width: photoDimensions.width,
+          height: photoDimensions.height,
+          pixelSampleHash: photoDimensions.pixelSampleHash
+        };
+        state.photoFingerprint = hashString(JSON.stringify(state.photoMetadata)).toString(36);
+        invalidateGeneratedLook();
+        if (previousPhotoUrl) URL.revokeObjectURL(previousPhotoUrl);
+        photoInput.value = '';
+        if (photoUploadFeedback) photoUploadFeedback.textContent = '사진을 준비했습니다. AI 체형 분석 및 코디 추천을 실행해 주세요.';
+        if (state.generated) {
+          updateSummary();
+        } else saveState();
+        showToast('전신 사진이 업로드되었습니다.');
+      }
+
+      function resetPhoto() {
+        photoValidationId += 1;
+        cancelRecommendationRequest();
+        tryOnRequestId += 1;
+        if (tryOnController) tryOnController.abort();
+        tryOnController = null;
+        setTryOnGenerationLoading(false);
+        state.generatedLook = null;
+        hasTryOnPreview = false;
+        if (activePhotoUrl) URL.revokeObjectURL(activePhotoUrl);
+        activePhotoUrl = null;
+        activePhotoFile = null;
+        photoPreview.src = samplePhoto;
+        photoName.textContent = '샘플_전신_사진.jpg';
+        photoInput.value = '';
+        state.photoAttached = false;
+        state.photoName = '';
+        state.photoSource = null;
+        state.photoFingerprint = '';
+        state.photoMetadata = null;
+        if (photoUploadFeedback) photoUploadFeedback.textContent = '전신 사진을 업로드하거나 ‘샘플 사진 사용’을 선택해 주세요.';
+      }
+
+      function useSamplePhoto() {
+        resetPhoto();
+        state.photoAttached = true;
+        state.photoName = '샘플_전신_사진.jpg';
+        state.photoSource = 'sample';
+        state.photoFingerprint = 'sample-default';
+        state.photoMetadata = {
+          fileName: '샘플_전신_사진.jpg',
+          size: 0,
+          width: 0,
+          height: 0,
+          pixelSampleHash: 'sample'
+        };
+        if (photoUploadFeedback) photoUploadFeedback.textContent = '샘플 전신 사진으로 데모 분석을 진행합니다.';
+        if (state.generated) updateSummary();
+        else saveState();
+      }
+
+      heightEl.addEventListener('input', () => {
+        invalidateGeneratedLook();
+        updateSummary();
+      });
+      weightEl.addEventListener('input', () => {
+        invalidateGeneratedLook();
+        updateSummary();
+      });
 
       document.querySelectorAll('.group-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const grp = btn.getAttribute('data-group');
+          const grp = btn.dataset.group;
           document.querySelectorAll(`.group-chip[data-group="${grp}"]`).forEach((sibling) => {
-            const active = sibling === btn;
-            sibling.setAttribute('aria-pressed', active ? 'true' : 'false');
-            sibling.className = active
-              ? 'group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change'
-              : 'group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+            setChipStyle(sibling, sibling === btn, false);
           });
-          if (grp === 'fit') {
-            selectedFit = btn.getAttribute('data-value') || '스탠다드 핏';
-            updateSummary();
-          }
+          state[grp] = btn.dataset.value;
+          invalidateGeneratedLook();
+          updateSummary();
         });
       });
 
       document.querySelectorAll('.multi-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const isPressed = btn.getAttribute('aria-pressed') === 'true';
-          const next = !isPressed;
-          btn.setAttribute('aria-pressed', next ? 'true' : 'false');
-          btn.className = next
-            ? 'multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change'
-            : 'multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          const goal = btn.textContent.trim();
+          const selected = btn.getAttribute('aria-pressed') !== 'true';
+          setChipStyle(btn, selected, true);
+          state.goals = selected ? [...state.goals, goal] : state.goals.filter((item) => item !== goal);
+          invalidateGeneratedLook();
+          updateSummary();
         });
       });
 
-      photoInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        photoName.textContent = file.name;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          if (ev.target && ev.target.result) {
-            photoPreview.src = ev.target.result;
-          }
-        };
-        reader.readAsDataURL(file);
-        showToast('전신 사진이 업로드되었습니다.');
+      styleMoodEl.addEventListener('change', () => {
+        state.styleMood = styleMoodEl.value;
+        invalidateGeneratedLook();
+        updateSummary();
+      });
+      styleColorEl.addEventListener('change', () => {
+        state.styleColor = styleColorEl.value;
+        invalidateGeneratedLook();
+        updateSummary();
+      });
+      styleDetailsEl.addEventListener('input', () => {
+        state.styleDetails = styleDetailsEl.value.trim();
+        updateStyleDetailsCount();
+        invalidateGeneratedLook();
+        updateSummary();
+      });
+
+      document.querySelectorAll('.filter-chip').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.filter = button.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach((chip) => setChipStyle(chip, chip === button, false));
+          if (state.generated) renderRecommendations({ requestApi: true });
+          saveState();
+        });
+      });
+
+      photoInput.addEventListener('change', () => handlePhotoFile(photoInput.files && photoInput.files[0]));
+
+      const photoDropzone = photoInput.closest('label');
+      photoDropzone.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        photoDropzone.classList.add('ring-2', 'ring-light-primary');
+      });
+      photoDropzone.addEventListener('dragleave', (event) => {
+        if (!photoDropzone.contains(event.relatedTarget)) photoDropzone.classList.remove('ring-2', 'ring-light-primary');
+      });
+      photoDropzone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        photoDropzone.classList.remove('ring-2', 'ring-light-primary');
+        handlePhotoFile(event.dataTransfer.files && event.dataTransfer.files[0]);
+      });
+      window.addEventListener('pagehide', () => {
+        if (activePhotoUrl) URL.revokeObjectURL(activePhotoUrl);
       });
 
       resetPhotoBtn.addEventListener('click', () => {
-        photoPreview.src = 'https://lh3.googleusercontent.com/aida/ALJJyrADn2xAXmpki-70nrjwX_ylmvd3kxd6A9c_0yVK7ie0ZS4_RWIqrMZjupamFE9f1nYRlUGOwyLvklG24xPLOkT6BYfjK_E2JU-KtYCJ9WQAEVZSDx4oBayMU57wxJJbDzdBvoIH2M9XgP85b2ZLhrf9jLtcn5AVksfdebwnQ8SGKL_QuCzmq18lDpFE321lTPGQCmSOGoXPihGhmMPqJdjHSlAHnQavl8YeaejNeAr-avCGSBzbwkjJlocBcJ7M';
-        photoName.textContent = '샘플_전신_사진.jpg';
+        useSamplePhoto();
         showToast('기본 샘플 사진으로 복원했습니다.');
       });
+
+      resetFormBtn.addEventListener('click', resetForm);
+      editMeasurementsBtn.addEventListener('click', returnToEditMode);
 
       loadSampleBtn.addEventListener('click', () => {
         heightEl.value = '166';
         weightEl.value = '54';
+        styleMoodEl.value = defaultStyleMood;
+        styleColorEl.value = defaultStyleColor;
+        styleDetailsEl.value = '';
+        updateStyleDetailsCount();
+        Object.assign(state, {
+          height: 166,
+          weight: 54,
+          gender: chipDefaults.gender,
+          fit: chipDefaults.fit,
+          budget: chipDefaults.budget,
+          styleMood: defaultStyleMood,
+          styleColor: defaultStyleColor,
+          styleDetails: '',
+          goals: ['다리 비율 강조'],
+          generatedLook: null
+        });
+        invalidateGeneratedLook();
+        useSamplePhoto();
+        document.querySelectorAll('.group-chip').forEach((button) => setChipStyle(button, button.dataset.value === state[button.dataset.group], false));
+        document.querySelectorAll('.multi-chip').forEach((button) => setChipStyle(button, state.goals.includes(button.textContent.trim()), true));
         updateSummary();
         showToast('샘플 체형 (166 cm · 54 kg)을 불러왔습니다.');
       });
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
+      if (primaryNavigation) {
+        primaryNavigation.addEventListener('click', (event) => {
+          const link = event.target?.closest?.('a[data-nav-action]');
+          if (!link || !primaryNavigation.contains(link)) return;
+          const action = link.dataset.navAction;
+          if (action !== 'curated-looks' && action !== 'shop-items') return;
+          event.preventDefault();
+          if (state.generated && analysisTimer === null) {
+            navigateFromTopMenu(action);
+            return;
+          }
+          pendingNavigationAction = action;
+          if (analysisTimer !== null) return;
+          if (!form || typeof form.requestSubmit !== 'function') {
+            pendingNavigationAction = null;
+            showToast('추천을 시작할 수 없습니다. 입력 화면의 추천 버튼을 이용해 주세요.');
+            return;
+          }
+          try {
+            form.requestSubmit();
+          } catch (error) {
+            pendingNavigationAction = null;
+            showToast('추천 화면을 열지 못했습니다. 다시 시도해 주세요.');
+          }
+        });
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
         updateSummary();
-        showToast('체형 분석을 시작합니다. 추천 결과로 이동할 수 있습니다.');
+        if (state.height === null || state.weight === null) {
+          pendingNavigationAction = null;
+          showToast('키와 몸무게를 안내된 범위의 숫자로 입력해 주세요.');
+          (state.height === null ? heightEl : weightEl).focus();
+          return;
+        }
+        if (!state.photoAttached) {
+          const message = '먼저 전신 사진을 업로드하거나 ‘샘플 사진 사용’을 선택해 주세요.';
+          if (photoUploadFeedback) photoUploadFeedback.textContent = message;
+          showToast(message);
+          photoUploadFeedback?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        if (analysisTimer !== null) return;
+        cancelRecommendationRequest();
+        const submitButton = form.querySelector('button[type="submit"]');
+        const buttonLabel = submitButton.querySelector('[data-design-text-token="label-lg"]');
+        submitButton.disabled = true;
+        buttonLabel.textContent = '사진과 체형을 분석하고 있어요…';
+        recommendationSection.classList.remove('hidden');
+        recommendationSection.classList.add('flex');
+        recommendationFeedback.textContent = '입력하신 조건으로 코디를 분석하고 있어요.';
+        analysisTimer = window.setTimeout(() => {
+          analysisTimer = null;
+          state.generated = true;
+          state.analysisRevision += 1;
+          state.analysisResult = null;
+          state.selectedOutfit = null;
+          state.selectedProduct = null;
+          clearApiProducts();
+          outfits = createPersonalizedOutfits();
+          state.recommendationSource = 'personalized';
+          renderRecommendations();
+          saveState();
+          setRecommendationLoading(true);
+          editMeasurementsBtn.classList.remove('hidden');
+          recommendationFeedback.textContent = '사진과 입력 정보를 바탕으로 Gemini AI 분석을 요청하고 있어요.';
+          const requestId = ++recommendationRequestId;
+          const useApi = Boolean(ANALYZE_ENDPOINT);
+          const recommendationRequest = useApi ? requestStyleRecommendations(requestId) : Promise.resolve(null);
+          recommendationRequest
+            .then((apiResult) => {
+              if (requestId !== recommendationRequestId) return;
+              let resultMessage;
+              if (apiResult?.looks?.length) {
+                outfits = apiResult.looks;
+                state.analysisResult = apiResult.analysis;
+                state.recommendationSource = 'api';
+                resultMessage = 'Gemini AI 체형 분석 및 코디 추천 결과를 반영했습니다.';
+              } else {
+                outfits = createPersonalizedOutfits();
+                state.analysisResult = { error: true };
+                state.recommendationSource = 'personalized';
+                resultMessage = useApi
+                  ? 'AI 분석 API가 결과를 반환하지 않아 입력값 기반 코디를 표시합니다.'
+                  : 'AI 분석 API가 아직 연결되지 않아 입력값 기반 코디를 표시합니다.';
+              }
+              state.selectedOutfit = null;
+              renderRecommendations({ requestApi: true });
+              recommendationFeedback.textContent = resultMessage;
+              saveState();
+            })
+            .catch((error) => {
+              if (requestId !== recommendationRequestId) return;
+              outfits = createPersonalizedOutfits();
+              state.analysisResult = { error: true };
+              state.recommendationSource = 'personalized';
+              state.selectedOutfit = null;
+              renderRecommendations({ requestApi: true });
+              recommendationFeedback.textContent = `Gemini AI 분석에 실패해 입력값 기반 코디를 표시합니다. ${safeRecommendationText(error.message, 'API 연결을 확인해 주세요.', 180)}`;
+              saveState();
+            })
+            .finally(() => {
+              if (requestId !== recommendationRequestId) return;
+              setRecommendationLoading(false);
+              showToast('체형과 선호 옵션을 반영한 코디를 준비했어요.');
+              const navigationAction = pendingNavigationAction;
+              pendingNavigationAction = null;
+              if (navigationAction) navigateFromTopMenu(navigationAction);
+              else recommendationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }, 650);
       });
+
+      recommendationList.addEventListener('click', (event) => {
+        const showAllButton = event.target.closest('[data-show-all-recommendations]');
+        if (showAllButton) {
+          state.filter = '전체';
+          document.querySelectorAll('.filter-chip').forEach((chip) => {
+            setChipStyle(chip, chip.dataset.filter === state.filter, false);
+          });
+          renderRecommendations({ requestApi: true });
+          return;
+        }
+        const card = event.target.closest('[data-outfit-id]');
+        if (!card || (event.target.closest('button') && !event.target.closest('.outfit-detail'))) return;
+        const outfit = outfits.find((item) => item.id === card.dataset.outfitId);
+        if (outfit) openOutfitDetails(outfit);
+      });
+
+      if (outfitDialogProducts) {
+        outfitDialogProducts.addEventListener('click', (event) => {
+          const target = event.target;
+          if (target?.closest?.('a')) return;
+          const card = target?.closest?.('[data-product-id]');
+          if (!card || !outfitDialogProducts.contains(card)) return;
+          const outfit = outfits.find((item) => item.id === state.selectedOutfit);
+          const product = getOutfitProducts(outfit).find((item) => item.id === card.dataset.productId);
+          if (!product) return;
+          if (target?.closest?.('.select-product')) {
+            selectProduct(product, outfit);
+            return;
+          }
+          openProductShop(product);
+        });
+      }
+
+      if (tryOnProductList) {
+        tryOnProductList.addEventListener('click', (event) => {
+          const button = event.target?.closest?.('[data-shop-product-id]');
+          if (!button || !tryOnProductList.contains(button)) return;
+          const product = products.find((item) => item.id === button.dataset.shopProductId);
+          if (product) openProductShop(product);
+        });
+      }
+
+      if (tryOnProductsButton) {
+        tryOnProductsButton.addEventListener('click', () => {
+          const outfit = outfits.find((item) => item.id === state.selectedOutfit) || getBestMatchingOutfit();
+          if (outfit) openOutfitDetails(outfit);
+        });
+      }
+
+      if (tryOnGenerationButton) {
+        tryOnGenerationButton.addEventListener('click', () => {
+          if (isGeneratingLook) return;
+          updateSummary();
+          if (state.height === null || state.weight === null) {
+            showToast('이미지를 만들기 전에 키와 몸무게 입력을 확인해 주세요.');
+            (state.height === null ? heightEl : weightEl).focus();
+            return;
+          }
+          const outfit = outfits.find((item) => item.id === state.selectedOutfit) || getBestMatchingOutfit();
+          if (outfit) openTryOnConfirmation(outfit);
+        });
+      }
+
+      tryOnConfirmAcceptButton.addEventListener('click', confirmTryOnGeneration);
+      tryOnConfirmCancelButton.addEventListener('click', () => {
+        pendingTryOnOutfit = null;
+        tryOnConfirmDialog.close();
+      });
+      tryOnConfirmDialog.addEventListener('click', (event) => {
+        if (event.target === tryOnConfirmDialog) tryOnConfirmDialog.close();
+      });
+      tryOnConfirmDialog.addEventListener('cancel', () => {
+        pendingTryOnOutfit = null;
+      });
+      tryOnConfirmDialog.addEventListener('close', () => {
+        pendingTryOnOutfit = null;
+      });
+
+      document.getElementById('outfit-dialog-close').addEventListener('click', () => outfitDialog.close());
+      outfitDialog.addEventListener('click', (event) => {
+        if (event.target === outfitDialog) outfitDialog.close();
+      });
+
+      restoreState();
+      updateSummary();
     })();
   </script>
 
