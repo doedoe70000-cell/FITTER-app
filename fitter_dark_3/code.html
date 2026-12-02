@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="ko" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITTER — 코디 상세 및 사이즈 가이드 (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9E2A2B',
+        'success': '#1B5E4A',
+        'warning': '#B45309',
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFDAD7',
+        'light-secondary': '#5A5C79',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCDDFF',
+        'light-on-secondary-container': '#2B2E48',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#CBF9FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#C2C4E5',
+        'dark-on-secondary': '#2B2E48',
+        'dark-secondary-container': '#444763',
+        'dark-on-secondary-container': '#DFE0FF',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hahmlet"', 'sans-serif'],
+        'headline': ['"Hahmlet"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html, body { font-family: "Noto Sans KR", sans-serif; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Editorial Navigation (Shell Parity) -->
+  <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../landing-studio-dark/LandingStudioDark.html" class="flex items-baseline gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">FITTER</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">AI STYLIST</span>
+      </a>
+
+      <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="../body-spec-input-dark/BodySpecInputDark.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change">AI STUDIO</a>
+        <a href="../recommendation-results-dark/RecommendationResultsDark.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-primary transition-colors duration-state-change ease-state-change">CURATED LOOKS</a>
+        <a href="../stylebook-profile-dark/StylebookProfileDark.html" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change">STYLEBOOK</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-save-look" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">SAVE LOOK</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Breadcrumb / Back Link & Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../recommendation-results-dark/RecommendationResultsDark.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary w-fit">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">추천 코디 목록으로 돌아가기</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">LOOK 01 · OFFICE SMART</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface tabular-nums">174 cm · 66 kg 기준</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+          샌드 발마칸 오피스 룩
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="text-right">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">코디 전체 합계 (4종)</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">653,000원</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12-Col Detail Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left (5 cols): Lookbook Visual & Quick Spec -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container-low border border-dark-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvLRS8xtT7JRG0M1WgxRWUFYWolHxgvOLiMQ4Cj26uNHx2VrNqurcATpLe3Vki5uwfMYr_O6YBoy970x5X-VTm0KdBM6BkmWafHmkn4Woqo5tpT8ddx1dQW1dJ35LQZs5Qst_ZDfj5guSiM6_I9hlWK5OpLPEpHbTBgHXMeJPjpUDtcZXUiwmkM_WToW1RWB8t59Kxt0znI-kaE1AXq1bkHXR1E2FGBvhfStRWNW2lNkcSjusIp3WBo5Vu0xtJsw" alt="샌드 발마칸 오피스 룩 전체 착용 이미지" class="w-full h-full object-cover object-top">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm absolute top-4 left-4 px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary tabular-nums">
+            96% FIT MATCH
+          </span>
+        </div>
+      </div>
+
+      <!-- Right (7 cols): Detailed Fit Analysis & Size Guide -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+        <!-- Section 1: Body Fit Analysis -->
+        <section aria-label="체형 맞춤 핏 분석" class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">AI FIT ANALYSIS</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">스탠다드 체형 최적화</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="bg-dark-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">어깨·상체 밸런스</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">자연스러운 래글런</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">여유분 +2.5 cm</span>
+            </div>
+            <div class="bg-dark-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">코트 기장 비율</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">무릎 아래 4 cm</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">총장 112 cm</span>
+            </div>
+            <div class="bg-dark-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">하의 실루엣</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">하이웨이스트 원턱</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">다리 비율 +5%</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+            174 cm · 66 kg 기준에서 래글런 숄더 라인의 발마칸 코트가 상체 프레임을 부드럽게 정돈하며, 밑위가 긴 원턱 슬랙스가 시선을 위로 끌어올려 전체 비율이 한층 길어 보입니다.
+          </p>
+        </section>
+
+        <!-- Section 2: Interactive Item Size Guide -->
+        <section aria-label="아이템별 추천 사이즈 가이드" class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">SIZE &amp; FIT GUIDE</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              아이템을 선택하면 체형에 맞춘 추천 사이즈와 실측 치수를 확인할 수 있습니다.
+            </p>
+          </div>
+
+          <!-- Item Selector Pills -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="착용 아이템 선택">
+            <button type="button" data-item-key="coat" role="tab" aria-selected="true" class="item-tab inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">아우터 · 발마칸 코트</span>
+            </button>
+            <button type="button" data-item-key="knit" role="tab" aria-selected="false" class="item-tab inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">상의 · 메리노 니트</span>
+            </button>
+            <button type="button" data-item-key="slacks" role="tab" aria-selected="false" class="item-tab inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">하의 · 와이드 슬랙스</span>
+            </button>
+            <button type="button" data-item-key="shoes" role="tab" aria-selected="false" class="item-tab inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">신발 · 카프스킨 로퍼</span>
+            </button>
+          </div>
+
+          <!-- Selected Item Summary Row -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-dark-surface-container-low rounded-md p-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img id="guide-item-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDSt9QI1xdOkiKyTi5nBuaGZCbt5nNxe-7lIqeURmrxqZcarynoGffUCWZrItemhJ9tjXih_b0romTLB3wTRCVOn6A9W36W4RP44gtctJ_Syw7COmocGCbNq1q0gj14_eITG8eQOD6mhn7mx-1Jfsidviv3axrW7LTGZph37pEXTtgpv8QqJSW8Z_ppIYfB2dlyUCBUkZR6yAxjcauPGtLTq61aAvPkiR4u_Jq0_weobj4vgG98gok02kQJcA" alt="선택한 상품 이미지" class="w-16 h-16 rounded-md object-cover border border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="guide-item-brand" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">OUTER · LEBELLE</span>
+                <h3 id="guide-item-name" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">울 블렌드 싱글 발마칸 코트</h3>
+                <span id="guide-item-price" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">248,000원 · 추천 사이즈 M (95–100)</span>
+              </div>
+            </div>
+            <button id="guide-buy-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">SHOP ITEM</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </button>
+          </div>
+
+          <!-- Size Chart Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline-variant">
+                  <th data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-sm pr-gutter-md">사이즈</th>
+                  <th id="col-m1" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-sm px-gutter-md">총장</th>
+                  <th id="col-m2" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-sm px-gutter-md">가슴단면</th>
+                  <th id="col-m3" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-sm px-gutter-md">소매(화장)</th>
+                  <th data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-sm pl-gutter-md">AI 핏 판정</th>
+                </tr>
+              </thead>
+              <tbody id="size-table-body" class="divide-y divide-dark-outline-variant">
+                <tr>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface py-gutter-sm pr-gutter-md tabular-nums">S (90–95)</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant py-gutter-sm px-gutter-md tabular-nums">109 cm</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant py-gutter-sm px-gutter-md tabular-nums">58 cm</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant py-gutter-sm px-gutter-md tabular-nums">84 cm</td>
+                  <td data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-sm pl-gutter-md">이너 두꺼울 시 타이트</td>
+                </tr>
+                <tr class="bg-dark-surface-container-low">
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary py-gutter-sm pr-gutter-md tabular-nums">M (95–100) ★</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface py-gutter-sm px-gutter-md tabular-nums">112 cm</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface py-gutter-sm px-gutter-md tabular-nums">61 cm</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface py-gutter-sm px-gutter-md tabular-nums">86 cm</td>
+                  <td data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary py-gutter-sm pl-gutter-md">추천 (표준 여유 핏)</td>
+                </tr>
+                <tr>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface py-gutter-sm pr-gutter-md tabular-nums">L (100–105)</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant py-gutter-sm px-gutter-md tabular-nums">115 cm</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant py-gutter-sm px-gutter-md tabular-nums">64 cm</td>
+                  <td data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant py-gutter-sm px-gutter-md tabular-nums">88 cm</td>
+                  <td data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-sm pl-gutter-md">오버핏 선호 시 적합</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast feedback -->
+  <div id="detail-toast" role="status" aria-live="polite" class="hidden fixed top-20 right-6 z-40 bg-dark-inverse-surface text-dark-inverse-on-surface px-gutter-lg py-gutter-md rounded-full flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="detail-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">스타일북에 저장되었습니다.</span>
+  </div>
+
+  <!-- Minimal Editorial Footer (Shell Parity) -->
+  <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-baseline gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">FITTER</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">AI 퍼스널 스타일리스트 스튜디오</span>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+        © 2026 FITTER Studio. 체형 기반 AI 코디 큐레이션.
+      </p>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="36140bed83196779===../../images/item_balmacaan_coat.jpg|||a48d4b2c4ca88d88===../../images/item_merino_knit.jpg|||6ea2f43bb5d69c22===../../images/item_wide_trousers.jpg|||57206dc5ac34c50f===../../images/item_leather_loafers.jpg">
+    (function () {
+      const itemsData = {
+        coat: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDSt9QI1xdOkiKyTi5nBuaGZCbt5nNxe-7lIqeURmrxqZcarynoGffUCWZrItemhJ9tjXih_b0romTLB3wTRCVOn6A9W36W4RP44gtctJ_Syw7COmocGCbNq1q0gj14_eITG8eQOD6mhn7mx-1Jfsidviv3axrW7LTGZph37pEXTtgpv8QqJSW8Z_ppIYfB2dlyUCBUkZR6yAxjcauPGtLTq61aAvPkiR4u_Jq0_weobj4vgG98gok02kQJcA',
+          brand: 'OUTER · LEBELLE',
+          name: '울 블렌드 싱글 발마칸 코트',
+          price: '248,000원 · 추천 사이즈 M (95–100)',
+          headers: ['총장', '가슴단면', '소매(화장)'],
+          rows: [
+            ['S (90–95)', '109 cm', '58 cm', '84 cm', '이너 두꺼울 시 타이트', false],
+            ['M (95–100) ★', '112 cm', '61 cm', '86 cm', '추천 (표준 여유 핏)', true],
+            ['L (100–105)', '115 cm', '64 cm', '88 cm', '오버핏 선호 시 적합', false]
+          ]
+        },
+        knit: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD8ecNjeh6f2Pbxyhh83cT551_xQritaUTvQT05UWGyZpmlbSA2UcILFtiXlVZg1rzl_v_oDqxAH3PruGtMSsUOFq8uPHYNrAv-twgSLZPw75ZP35tPr6R7oWKTzYpP_z4CjgYajTHiK0nA7Z6pkIPlH5I4Loa6tXwy88mrOBjgQ9NeWXOnwziR7qgFJdJEEItur5-HFJchPDJz_jrEA1Gcj0kchFLo36rn8fKoTGp9hnEU8glcK38WMaI',
+          brand: 'TOP · ATELIER K',
+          name: '파인 메리노 크루넥 니트',
+          price: '109,000원 · 추천 사이즈 M (95–100)',
+          headers: ['총장', '어깨너비', '가슴단면'],
+          rows: [
+            ['S (90–95)', '65 cm', '44 cm', '51 cm', '슬림한 이너 핏', false],
+            ['M (95–100) ★', '67 cm', '46 cm', '54 cm', '추천 (단품·레이어드 최적)', true],
+            ['L (100–105)', '69 cm', '48 cm', '57 cm', '루즈한 실루엣', false]
+          ]
+        },
+        slacks: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBFMXIk0hTSANeUvKxnz0HjNKUGIDUj3pALMq2eU3fHb2UAab9TtQ_32E3FH5huEuyfcNblYWssI6lMg3PqoFFTpXz_UVnrIBTbFldy94PJWwh6FhXGJX8ZQr_fYiy8QYYlfan2oHnDL-OIJEsmZ9R0PrMrielqis6L6LB4lhQeFUqAmaxQdEIvSoZFSl0_9HZoGn7YMz6WTX4dU7fBHnrQgTGCCCv9DtjByP4h8HQJYFuY3d5S5vo-8VXfMQ',
+          brand: 'BOTTOM · MONOFORM',
+          name: '차콜 울 원턱 와이드 슬랙스',
+          price: '128,000원 · 추천 사이즈 30',
+          headers: ['허리단면', '밑위', '총장'],
+          rows: [
+            ['28', '37 cm', '31 cm', '102 cm', '허리 타이트함', false],
+            ['30 ★', '39.5 cm', '32 cm', '104 cm', '추천 (하이웨이스트 정핏)', true],
+            ['32', '42 cm', '33 cm', '106 cm', '벨트 착용 권장', false]
+          ]
+        },
+        shoes: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBlAUdNKPlZCrA3aOM1PeUmzePNrmrzxFJK5gVhnK8TR6pVnWNGPed0BnmV4Yl5dIoWMlhe2iG_gFZBUsyDjAFERDq8XdCPdsZ6SqXmLrKuIpKCwA_CQiuEJ8t6bbpFKieX5mWY_u9oZCv6rnUBw4E2doHt9OqFlk39gGvZdzka-qqlAG6rVUa-R650qQfprvSH5Ab_lZi-ixu9tpLskaeGpJNb3ox6f3Ct1tzY_qB_pAJ5e3-kc8WsYThAOOD',
+          brand: 'SHOES · VERO CRAFT',
+          name: '에스프레소 카프스킨 로퍼',
+          price: '168,000원 · 추천 사이즈 265 mm',
+          headers: ['발볼너비', '굽높이', '권장발길이'],
+          rows: [
+            ['260 mm', '9.6 cm', '3.0 cm', '258–262 mm', '정사이즈 타이트', false],
+            ['265 mm ★', '9.8 cm', '3.0 cm', '263–267 mm', '추천 (드레스 삭스 기준)', true],
+            ['270 mm', '10.0 cm', '3.0 cm', '268–272 mm', '발볼 넓은 분 추천', false]
+          ]
+        }
+      };
+
+      const itemTabs = document.querySelectorAll('.item-tab');
+      const imgEl = document.getElementById('guide-item-img');
+      const brandEl = document.getElementById('guide-item-brand');
+      const nameEl = document.getElementById('guide-item-name');
+      const priceEl = document.getElementById('guide-item-price');
+      const col1 = document.getElementById('col-m1');
+      const col2 = document.getElementById('col-m2');
+      const col3 = document.getElementById('col-m3');
+      const tbody = document.getElementById('size-table-body');
+      const toast = document.getElementById('detail-toast');
+      const toastText = document.getElementById('detail-toast-text');
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      itemTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-item-key') || 'coat';
+          const d = itemsData[key];
+          itemTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'item-tab inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change'
+              : 'item-tab inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change';
+          });
+          imgEl.src = d.img;
+          brandEl.textContent = d.brand;
+          nameEl.textContent = d.name;
+          priceEl.textContent = d.price;
+          col1.textContent = d.headers[0];
+          col2.textContent = d.headers[1];
+          col3.textContent = d.headers[2];
+          tbody.innerHTML = d.rows.map((r) => `
+            <tr class="${r[5] ? 'bg-dark-surface-container-low' : ''}">
+              <td data-design-text-token="mono-md" class="font-mono text-mono-md ${r[5] ? 'text-dark-primary' : 'text-dark-on-surface'} py-gutter-sm pr-gutter-md tabular-nums">${r[0]}</td>
+              <td data-design-text-token="mono-md" class="font-mono text-mono-md ${r[5] ? 'text-dark-on-surface' : 'text-dark-on-surface-variant'} py-gutter-sm px-gutter-md tabular-nums">${r[1]}</td>
+              <td data-design-text-token="mono-md" class="font-mono text-mono-md ${r[5] ? 'text-dark-on-surface' : 'text-dark-on-surface-variant'} py-gutter-sm px-gutter-md tabular-nums">${r[2]}</td>
+              <td data-design-text-token="mono-md" class="font-mono text-mono-md ${r[5] ? 'text-dark-on-surface' : 'text-dark-on-surface-variant'} py-gutter-sm px-gutter-md tabular-nums">${r[3]}</td>
+              <td data-design-text-token="label-sm" class="font-label text-label-sm ${r[5] ? 'text-dark-primary' : 'text-dark-on-surface-variant'} py-gutter-sm pl-gutter-md">${r[4]}</td>
+            </tr>
+          `).join('');
+        });
+      });
+
+      document.getElementById('btn-save-look').addEventListener('click', () => {
+        showToast('샌드 발마칸 오피스 룩을 스타일북에 저장했습니다.');
+      });
+
+      document.getElementById('guide-buy-btn').addEventListener('click', () => {
+        showToast(`'${nameEl.textContent}' 제휴 스토어 페이지를 엽니다.`);
+      });
+    })();
+  </script>
+
+
+</body></html>

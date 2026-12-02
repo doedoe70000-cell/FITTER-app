@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="ko" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITTER — 코디 상세 (Dark Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9E2A2B',
+        'success': '#1B5E4A',
+        'warning': '#B45309',
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFDAD7',
+        'light-secondary': '#5A5C79',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCDDFF',
+        'light-on-secondary-container': '#2B2E48',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#CBF9FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#C2C4E5',
+        'dark-on-secondary': '#2B2E48',
+        'dark-secondary-container': '#444763',
+        'dark-on-secondary-container': '#DFE0FF',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hahmlet"', 'sans-serif'],
+        'headline': ['"Hahmlet"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html, body { font-family: "Noto Sans KR", sans-serif; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Contextual Top Bar -->
+  <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant">
+    <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../mobile-recommendation-results-dark/MobileRecommendationResultsDark.html" class="inline-flex items-center gap-gutter-xs text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">코디 상세</span>
+      </a>
+      <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest text-dark-primary border border-dark-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">저장</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+    <!-- Lookbook Visual -->
+    <div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-dark-surface-container-low border border-dark-outline-variant">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvLRS8xtT7JRG0M1WgxRWUFYWolHxgvOLiMQ4Cj26uNHx2VrNqurcATpLe3Vki5uwfMYr_O6YBoy970x5X-VTm0KdBM6BkmWafHmkn4Woqo5tpT8ddx1dQW1dJ35LQZs5Qst_ZDfj5guSiM6_I9hlWK5OpLPEpHbTBgHXMeJPjpUDtcZXUiwmkM_WToW1RWB8t59Kxt0znI-kaE1AXq1bkHXR1E2FGBvhfStRWNW2lNkcSjusIp3WBo5Vu0xtJsw" alt="샌드 발마칸 오피스 룩" class="w-full h-full object-cover object-top">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary tabular-nums">96% FIT MATCH</span>
+    </div>
+
+    <!-- Title & Total Price -->
+    <div class="flex flex-col gap-gutter-xs">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">LOOK 01 · OFFICE SMART · 174 cm · 66 kg</span>
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface">
+        샌드 발마칸 오피스 룩
+      </h1>
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">전체 4종 합계 653,000원</span>
+    </div>
+
+    <!-- Compact Fit Analysis -->
+    <section class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">AI 체형 핏 분석</h2>
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <div class="bg-dark-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">어깨 여유</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">+2.5 cm</span>
+        </div>
+        <div class="bg-dark-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">코트 기장</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">112 cm</span>
+        </div>
+        <div class="bg-dark-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">비율 보정</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">다리 +5%</span>
+        </div>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+        래글런 숄더 코트가 상체 라인을 부드럽게 정돈하고, 하이웨이스트 슬랙스가 다리 비율을 길어 보이게 합니다.
+      </p>
+    </section>
+
+    <!-- Size Guide -->
+    <section class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">추천 사이즈 가이드</h2>
+
+      <div class="flex flex-wrap gap-gutter-xs">
+        <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">발마칸 코트</span>
+        </button>
+        <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-on-surface">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">메리노 니트</span>
+        </button>
+        <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-on-surface">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">와이드 슬랙스</span>
+        </button>
+      </div>
+
+      <div class="bg-dark-surface-container-low rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSt9QI1xdOkiKyTi5nBuaGZCbt5nNxe-7lIqeURmrxqZcarynoGffUCWZrItemhJ9tjXih_b0romTLB3wTRCVOn6A9W36W4RP44gtctJ_Syw7COmocGCbNq1q0gj14_eITG8eQOD6mhn7mx-1Jfsidviv3axrW7LTGZph37pEXTtgpv8QqJSW8Z_ppIYfB2dlyUCBUkZR6yAxjcauPGtLTq61aAvPkiR4u_Jq0_weobj4vgG98gok02kQJcA" alt="발마칸 코트" class="w-12 h-12 rounded-md object-cover shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">싱글 발마칸 코트</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">추천 M · 248,000원</span>
+          </div>
+        </div>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">구매</span>
+        </button>
+      </div>
+
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-dark-outline-variant">
+            <th data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-xs">사이즈</th>
+            <th data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-xs">총장</th>
+            <th data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-xs">가슴</th>
+            <th data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-xs">핏</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-dark-outline-variant">
+          <tr>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface py-gutter-xs tabular-nums">S</td>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant py-gutter-xs tabular-nums">109</td>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant py-gutter-xs tabular-nums">58</td>
+            <td data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-xs">타이트</td>
+          </tr>
+          <tr class="bg-dark-surface-container-low">
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary py-gutter-xs tabular-nums">M ★</td>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface py-gutter-xs tabular-nums">112</td>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface py-gutter-xs tabular-nums">61</td>
+            <td data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary py-gutter-xs">추천</td>
+          </tr>
+          <tr>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface py-gutter-xs tabular-nums">L</td>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant py-gutter-xs tabular-nums">115</td>
+            <td data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant py-gutter-xs tabular-nums">64</td>
+            <td data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant py-gutter-xs">여유</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Sticky Mobile Bottom Navigation -->
+  <nav aria-label="모바일 하단 내비게이션" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+    <a href="../mobile-landing-studio-dark/MobileLandingStudioDark.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">홈</span>
+    </a>
+    <a href="../mobile-body-spec-input-dark/MobileBodySpecInputDark.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">입력</span>
+    </a>
+    <a href="../mobile-recommendation-results-dark/MobileRecommendationResultsDark.html" class="flex flex-col items-center gap-gutter-xs text-dark-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">checkroom</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">추천</span>
+    </a>
+    <a href="../mobile-stylebook-profile-dark/MobileStylebookProfileDark.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">스타일북</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

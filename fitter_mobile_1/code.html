@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITTER — 신체 정보 입력 (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9E2A2B',
+        'success': '#1B5E4A',
+        'warning': '#B45309',
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFDAD7',
+        'light-secondary': '#5A5C79',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCDDFF',
+        'light-on-secondary-container': '#2B2E48',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#CBF9FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#C2C4E5',
+        'dark-on-secondary': '#2B2E48',
+        'dark-secondary-container': '#444763',
+        'dark-on-secondary-container': '#DFE0FF',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hahmlet"', 'sans-serif'],
+        'headline': ['"Hahmlet"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html, body { font-family: "Noto Sans KR", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top App Bar -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../mobile-landing-studio/MobileLandingStudio.html" class="flex items-baseline gap-gutter-xs">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">FITTER</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">AI</span>
+      </a>
+      <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">샘플 체험</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">BODY SPEC &amp; PHOTO</span>
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">
+        신체 정보 및 사진 입력
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        전신 사진과 키·몸무게를 입력하면 정확한 핏을 분석합니다.
+      </p>
+    </div>
+
+    <form class="flex flex-col gap-gutter-lg">
+      <!-- Photo Upload Card -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. 전신 사진</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">샘플 사용 중</span>
+        </div>
+
+        <label for="mb-photo" class="relative w-full aspect-[3/4] rounded-md border border-dashed border-light-outline bg-light-surface-container-low overflow-hidden flex flex-col justify-end p-gutter-sm cursor-pointer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrADn2xAXmpki-70nrjwX_ylmvd3kxd6A9c_0yVK7ie0ZS4_RWIqrMZjupamFE9f1nYRlUGOwyLvklG24xPLOkT6BYfjK_E2JU-KtYCJ9WQAEVZSDx4oBayMU57wxJJbDzdBvoIH2M9XgP85b2ZLhrf9jLtcn5AVksfdebwnQ8SGKL_QuCzmq18lDpFE321lTPGQCmSOGoXPihGhmMPqJdjHSlAHnQavl8YeaejNeAr-avCGSBzbwkjJlocBcJ7M" alt="전신 사진 미리보기" class="absolute inset-0 w-full h-full object-cover object-top">
+          <div class="relative z-10 bg-light-surface-container-lowest/95 rounded-md border border-light-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">샘플_전신_사진.jpg</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">변경</span>
+          </div>
+          <input id="mb-photo" type="file" accept="image/*" class="sr-only">
+        </label>
+      </section>
+
+      <!-- Height & Weight -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. 키 · 몸무게</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">키 (cm)</span>
+            <input type="number" inputmode="numeric" value="174" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">몸무게 (kg)</span>
+            <input type="number" inputmode="numeric" value="66" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">선호 실루엣</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">슬림 핏</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">스탠다드 핏</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">오버핏</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">START AI STYLING</span>
+      </button>
+    </form>
+  </main>
+
+  <!-- Sticky Mobile Bottom Navigation -->
+  <nav aria-label="모바일 하단 내비게이션" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+    <a href="../mobile-landing-studio/MobileLandingStudio.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">홈</span>
+    </a>
+    <a href="#top" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">입력</span>
+    </a>
+    <a href="../mobile-recommendation-results/MobileRecommendationResults.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">checkroom</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">추천</span>
+    </a>
+    <a href="../mobile-stylebook-profile/MobileStylebookProfile.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">스타일북</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

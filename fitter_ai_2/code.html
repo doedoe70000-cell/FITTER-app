@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITTER — AI 스타일 추천 결과 및 코디 목록</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9E2A2B',
+        'success': '#1B5E4A',
+        'warning': '#B45309',
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFDAD7',
+        'light-secondary': '#5A5C79',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCDDFF',
+        'light-on-secondary-container': '#2B2E48',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#CBF9FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#C2C4E5',
+        'dark-on-secondary': '#2B2E48',
+        'dark-secondary-container': '#444763',
+        'dark-on-secondary-container': '#DFE0FF',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hahmlet"', 'sans-serif'],
+        'headline': ['"Hahmlet"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Editorial Navigation (Shell Parity) -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../landing-studio/LandingStudio.html" class="flex items-baseline gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">FITTER</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">AI STYLIST</span>
+      </a>
+
+      <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="../body-spec-input/BodySpecInput.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">AI STUDIO</a>
+        <a href="#results-top" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary transition-colors duration-state-change ease-state-change">CURATED LOOKS</a>
+        <a href="#selected-items" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">SHOP ITEMS</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-sample-switch" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">샘플 체형 불러오기</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="results-top" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Analyzed Profile Summary Banner -->
+    <section aria-label="체형 분석 요약" class="bg-light-surface-container-low rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrADn2xAXmpki-70nrjwX_ylmvd3kxd6A9c_0yVK7ie0ZS4_RWIqrMZjupamFE9f1nYRlUGOwyLvklG24xPLOkT6BYfjK_E2JU-KtYCJ9WQAEVZSDx4oBayMU57wxJJbDzdBvoIH2M9XgP85b2ZLhrf9jLtcn5AVksfdebwnQ8SGKL_QuCzmq18lDpFE321lTPGQCmSOGoXPihGhmMPqJdjHSlAHnQavl8YeaejNeAr-avCGSBzbwkjJlocBcJ7M" alt="분석된 사용자 전신 사진" class="w-16 h-20 rounded-md object-cover object-top border border-light-outline-variant shrink-0">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">BODY ANALYSIS COMPLETE</span>
+            <span id="profile-spec-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface tabular-nums">
+              174 cm · 66 kg · 스탠다드 핏
+            </span>
+          </div>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            나만의 AI 추천 코디 목록
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+            상·하체 균형이 좋은 체형에 맞춰 다리 비율을 길게 살리는 하이웨이스트 실루엣과 세미 오버핏 아우터 3가지 룩을 엄선했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../body-spec-input/BodySpecInput.html" data-component-id="button-secondary-icon" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">EDIT SPECS</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TPO Filter Chips -->
+    <section aria-label="상황별 코디 필터" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="코디 카테고리 필터">
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">ALL LOOKS (3)</span>
+        </button>
+        <button type="button" data-filter="office" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">오피스 스마트</span>
+        </button>
+        <button type="button" data-filter="daily" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">데일리 미니멀</span>
+        </button>
+        <button type="button" data-filter="date" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">주말 데이트</span>
+        </button>
+      </div>
+
+      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        코디 카드를 선택하면 아래에서 착용 상품을 바로 확인할 수 있습니다
+      </span>
+    </section>
+
+    <!-- 3-Column Recommended Outfit Cards -->
+    <section aria-label="추천 코디 목록" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+      <!-- Look 1: Office Smart (Selected by default) -->
+      <article data-look-id="office" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" role="button" tabindex="0" aria-pressed="true" class="look-card h-full bg-light-surface-container-lowest rounded-lg border-2 border-light-primary p-gutter-md flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="relative w-full aspect-[3/4] rounded-md overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvLRS8xtT7JRG0M1WgxRWUFYWolHxgvOLiMQ4Cj26uNHx2VrNqurcATpLe3Vki5uwfMYr_O6YBoy970x5X-VTm0KdBM6BkmWafHmkn4Woqo5tpT8ddx1dQW1dJ35LQZs5Qst_ZDfj5guSiM6_I9hlWK5OpLPEpHbTBgHXMeJPjpUDtcZXUiwmkM_WToW1RWB8t59Kxt0znI-kaE1AXq1bkHXR1E2FGBvhfStRWNW2lNkcSjusIp3WBo5Vu0xtJsw" alt="샌드 발마칸 오피스 룩" class="w-full h-full object-cover object-top">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary tabular-nums">
+              96% 매칭
+            </span>
+          </div>
+
+          <header class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">LOOK 01 · OFFICE SMART</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">샌드 발마칸 오피스 룩</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              무릎 아래로 떨어지는 싱글 코트와 원턱 슬랙스로 비율을 정돈한 출근룩.
+            </p>
+          </header>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">653,000원 (4종)</span>
+          <a href="../look-detail/LookDetail.html" data-design-text-token="label-sm" class="look-status-label font-label text-label-sm text-light-primary hover:underline">핏·사이즈 상세 →</a>
+        </footer>
+      </article>
+
+      <!-- Look 2: Daily Minimal -->
+      <article data-look-id="daily" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" role="button" tabindex="0" aria-pressed="false" class="look-card h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant hover:border-light-primary p-gutter-md flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="relative w-full aspect-[3/4] rounded-md overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWnWIaw92qdF13CcTYcvnUL5-R8ErNxMjGFpM-6i6ufoXeRz3Zv14K1QJv8gUscHt-OdNMjcH3YYi7jjKTm1nx_0s__G7AIirXZvjX5jTidXuMIXfgjRpTNz82dbJo9ZExL1USTF0OcAlzbV0x9Bq-Hwrd03hvL-0k07bjkpFkK36nqeiF3JyCmsZtGIiYGpe1Y3qUzfz7U8fXV-QJx6sS0ffaabI-lBKt39SQTel8-JK31pbKsOHyUqtgDA" alt="인디고 오버셔츠 데일리 룩" class="w-full h-full object-cover object-top">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant tabular-nums">
+              94% 매칭
+            </span>
+          </div>
+
+          <header class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">LOOK 02 · DAILY MINIMAL</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">인디고 오버셔츠 데일리 룩</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              어깨선을 자연스럽게 살리는 릴랙스 오버셔츠와 크림 코튼 팬츠 조합.
+            </p>
+          </header>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">424,000원 (4종)</span>
+          <a href="../look-detail/LookDetail.html" data-design-text-token="label-sm" class="look-status-label font-label text-label-sm text-light-on-surface-variant hover:text-light-primary hover:underline">핏·사이즈 상세 →</a>
+        </footer>
+      </article>
+
+      <!-- Look 3: Weekend Date -->
+      <article data-look-id="date" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" role="button" tabindex="0" aria-pressed="false" class="look-card h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant hover:border-light-primary p-gutter-md flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="relative w-full aspect-[3/4] rounded-md overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC03rL5rToMiS51vIbpzTdbD9UCRmy8G_K4E7SVNCRzrxwRryTykEN-LhZ-a7DkvuVwNui0Y-i1ygiqNeZ08qNowvgL32EE60nIzCSdy7m_dP81AHPLUIcxG8uyAjR_lNsbvwNS_7L742Xuueu_Z8olR5QP4l_qJvAgMWc1vtzCNFfKYN1B91lh0HsGxV5H18Z-YFx_kR36kKAwWM-N3KVDsjyqyfXkrFSR2HesO4Ko7n6PANzXHZAKZYQ9" alt="에스프레소 가디건 위켄드 룩" class="w-full h-full object-cover object-top">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant tabular-nums">
+              92% 매칭
+            </span>
+          </div>
+
+          <header class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">LOOK 03 · WEEKEND DATE</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">에스프레소 가디건 위켄드 룩</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              따뜻한 니트 가디건과 투턱 크림 팬츠로 부드러운 인상을 강조한 주말 룩.
+            </p>
+          </header>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">486,000원 (4종)</span>
+          <a href="../look-detail/LookDetail.html" data-design-text-token="label-sm" class="look-status-label font-label text-label-sm text-light-on-surface-variant hover:text-light-primary hover:underline">핏·사이즈 상세 →</a>
+        </footer>
+      </article>
+
+    </section>
+
+    <!-- Selected Look's Shoppable Item Breakdown -->
+    <section id="selected-items" aria-label="선택한 코디 착용 상품" class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">SHOP THE LOOK</span>
+          <h2 id="selected-look-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">
+            샌드 발마칸 오피스 룩 · 착용 상품 (4)
+          </h2>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span id="selected-look-total" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">
+            합계 653,000원
+          </span>
+          <a href="../look-detail/LookDetail.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">사이즈 가이드</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="selected-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+        <!-- Product 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSt9QI1xdOkiKyTi5nBuaGZCbt5nNxe-7lIqeURmrxqZcarynoGffUCWZrItemhJ9tjXih_b0romTLB3wTRCVOn6A9W36W4RP44gtctJ_Syw7COmocGCbNq1q0gj14_eITG8eQOD6mhn7mx-1Jfsidviv3axrW7LTGZph37pEXTtgpv8QqJSW8Z_ppIYfB2dlyUCBUkZR6yAxjcauPGtLTq61aAvPkiR4u_Jq0_weobj4vgG98gok02kQJcA" alt="울 블렌드 싱글 발마칸 코트" class="w-full h-full object-cover">
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">OUTER · LEBELLE</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">울 블렌드 싱글 발마칸 코트</h3>
+            </header>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">248,000원</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">추천 M</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-xs">
+              <button type="button" data-item="울 블렌드 싱글 발마칸 코트" class="buy-btn flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">SHOP ITEM</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </button>
+              <button type="button" aria-label="상품 저장" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8ecNjeh6f2Pbxyhh83cT551_xQritaUTvQT05UWGyZpmlbSA2UcILFtiXlVZg1rzl_v_oDqxAH3PruGtMSsUOFq8uPHYNrAv-twgSLZPw75ZP35tPr6R7oWKTzYpP_z4CjgYajTHiK0nA7Z6pkIPlH5I4Loa6tXwy88mrOBjgQ9NeWXOnwziR7qgFJdJEEItur5-HFJchPDJz_jrEA1Gcj0kchFLo36rn8fKoTGp9hnEU8glcK38WMaI" alt="파인 메리노 크루넥 니트" class="w-full h-full object-cover">
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">TOP · ATELIER K</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">파인 메리노 크루넥 니트</h3>
+            </header>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">109,000원</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">추천 M</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-xs">
+              <button type="button" data-item="파인 메리노 크루넥 니트" class="buy-btn flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">SHOP ITEM</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </button>
+              <button type="button" aria-label="상품 저장" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFMXIk0hTSANeUvKxnz0HjNKUGIDUj3pALMq2eU3fHb2UAab9TtQ_32E3FH5huEuyfcNblYWssI6lMg3PqoFFTpXz_UVnrIBTbFldy94PJWwh6FhXGJX8ZQr_fYiy8QYYlfan2oHnDL-OIJEsmZ9R0PrMrielqis6L6LB4lhQeFUqAmaxQdEIvSoZFSl0_9HZoGn7YMz6WTX4dU7fBHnrQgTGCCCv9DtjByP4h8HQJYFuY3d5S5vo-8VXfMQ" alt="차콜 울 원턱 와이드 슬랙스" class="w-full h-full object-cover">
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">BOTTOM · MONOFORM</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">차콜 울 원턱 와이드 슬랙스</h3>
+            </header>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">128,000원</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">추천 30</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-xs">
+              <button type="button" data-item="차콜 울 원턱 와이드 슬랙스" class="buy-btn flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">SHOP ITEM</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </button>
+              <button type="button" aria-label="상품 저장" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBlAUdNKPlZCrA3aOM1PeUmzePNrmrzxFJK5gVhnK8TR6pVnWNGPed0BnmV4Yl5dIoWMlhe2iG_gFZBUsyDjAFERDq8XdCPdsZ6SqXmLrKuIpKCwA_CQiuEJ8t6bbpFKieX5mWY_u9oZCv6rnUBw4E2doHt9OqFlk39gGvZdzka-qqlAG6rVUa-R650qQfprvSH5Ab_lZi-ixu9tpLskaeGpJNb3ox6f3Ct1tzY_qB_pAJ5e3-kc8WsYThAOOD" alt="에스프레소 카프스킨 로퍼" class="w-full h-full object-cover">
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">SHOES · VERO CRAFT</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">에스프레소 카프스킨 로퍼</h3>
+            </header>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">168,000원</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">추천 265 mm</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-xs">
+              <button type="button" data-item="에스프레소 카프스킨 로퍼" class="buy-btn flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">SHOP ITEM</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </button>
+              <button type="button" aria-label="상품 저장" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast feedback -->
+  <div id="results-toast" role="status" aria-live="polite" class="hidden fixed top-20 right-6 z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-full flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="results-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">코디가 선택되었습니다.</span>
+  </div>
+
+  <!-- Minimal Editorial Footer (Shell Parity) -->
+  <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-baseline gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">FITTER</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">AI 퍼스널 스타일리스트 스튜디오</span>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+        © 2026 FITTER Studio. 체형 기반 AI 코디 큐레이션.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const lookCatalog = {
+        office: {
+          title: '샌드 발마칸 오피스 룩 — 착용 상품 (4)',
+          total: '합계 653,000원'
+        },
+        daily: {
+          title: '인디고 오버셔츠 데일리 룩 — 착용 상품 (4)',
+          total: '합계 424,000원'
+        },
+        date: {
+          title: '에스프레소 가디건 위켄드 룩 — 착용 상품 (4)',
+          total: '합계 486,000원'
+        }
+      };
+
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const lookCards = document.querySelectorAll('.look-card');
+      const selectedHeading = document.getElementById('selected-look-heading');
+      const selectedTotal = document.getElementById('selected-look-total');
+      const toast = document.getElementById('results-toast');
+      const toastText = document.getElementById('results-toast-text');
+      const sampleBtn = document.getElementById('btn-sample-switch');
+      const profileBadge = document.getElementById('profile-spec-badge');
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function selectLook(lookId) {
+        lookCards.forEach((card) => {
+          const isMatch = card.getAttribute('data-look-id') === lookId;
+          card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          const statusLabel = card.querySelector('.look-status-label');
+          if (isMatch) {
+            card.classList.remove('border', 'border-light-outline-variant');
+            card.classList.add('border-2', 'border-light-primary');
+            if (statusLabel) {
+              statusLabel.textContent = '선택됨';
+              statusLabel.className = 'look-status-label font-label text-label-sm text-light-primary';
+            }
+          } else {
+            card.classList.remove('border-2', 'border-light-primary');
+            card.classList.add('border', 'border-light-outline-variant');
+            if (statusLabel) {
+              statusLabel.textContent = '자세히 보기';
+              statusLabel.className = 'look-status-label font-label text-label-sm text-light-on-surface-variant';
+            }
+          }
+        });
+        const info = lookCatalog[lookId] || lookCatalog.office;
+        selectedHeading.textContent = info.title;
+        selectedTotal.textContent = info.total;
+      }
+
+      lookCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-look-id') || 'office';
+          selectLook(id);
+          document.getElementById('selected-items').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const f = chip.getAttribute('data-filter') || 'all';
+          filterChips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change'
+              : 'filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+          lookCards.forEach((card) => {
+            const id = card.getAttribute('data-look-id');
+            if (f === 'all' || f === id) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+          if (f !== 'all') {
+            selectLook(f);
+          }
+        });
+      });
+
+      document.querySelectorAll('.buy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-item') || '상품';
+          showToast(`'${name}' 제휴 스토어 페이지를 엽니다.`);
+        });
+      });
+
+      document.querySelectorAll('.save-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast('관심 상품 목록에 저장했습니다.');
+        });
+      });
+
+      sampleBtn.addEventListener('click', () => {
+        profileBadge.textContent = '168 cm · 56 kg · 슬림 핏';
+        showToast('샘플 체형 (168 cm · 56 kg) 추천으로 전환했습니다.');
+      });
+    })();
+  </script>
+
+
+</body></html>

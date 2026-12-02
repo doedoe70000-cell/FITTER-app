@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="ko" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITTER — 사용자 신체 정보 및 사진 입력 (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9E2A2B',
+        'success': '#1B5E4A',
+        'warning': '#B45309',
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFDAD7',
+        'light-secondary': '#5A5C79',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCDDFF',
+        'light-on-secondary-container': '#2B2E48',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#CBF9FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#C2C4E5',
+        'dark-on-secondary': '#2B2E48',
+        'dark-secondary-container': '#444763',
+        'dark-on-secondary-container': '#DFE0FF',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hahmlet"', 'sans-serif'],
+        'headline': ['"Hahmlet"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Editorial Navigation (Shell Parity) -->
+  <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../landing-studio-dark/LandingStudioDark.html" class="flex items-baseline gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">FITTER</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">AI STYLIST</span>
+      </a>
+
+      <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#input-studio" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-primary transition-colors duration-state-change ease-state-change">AI STUDIO</a>
+        <a href="../landing-studio-dark/LandingStudioDark.html#lookbook" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change">CURATED LOOKS</a>
+        <a href="../landing-studio-dark/LandingStudioDark.html#shoppable" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change">SHOP ITEMS</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-load-sample" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">샘플 체형 불러오기</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="input-studio" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Page Header & Back Link -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../landing-studio-dark/LandingStudioDark.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary w-fit">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">홈으로 돌아가기</span>
+        </a>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+          신체 정보 및 사진 입력
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+          정확한 전신 비율과 핏 추천을 위해 사진 한 장과 키·몸무게를 입력해 주세요.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="mono-sm" id="spec-summary-pill" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface tabular-nums">
+          174 cm · 66 kg · 스탠다드 핏
+        </span>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Input Form -->
+    <form id="body-input-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column (5 cols): Photo Upload & Shooting Guide -->
+      <section aria-label="사진 업로드" class="lg:col-span-5 bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">01. FULL-BODY PHOTO</h2>
+          <button id="btn-reset-photo" type="button" class="font-label text-label-sm text-dark-primary hover:underline">
+            샘플 사진 사용
+          </button>
+        </div>
+
+        <!-- Dropzone & Preview -->
+        <label for="full-photo-input" class="relative w-full aspect-[3/4] rounded-md border border-dashed border-dark-outline bg-dark-surface-container-low hover:bg-dark-surface-container cursor-pointer overflow-hidden flex flex-col justify-end p-gutter-md transition-colors duration-state-change ease-state-change">
+          <img id="full-photo-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrADn2xAXmpki-70nrjwX_ylmvd3kxd6A9c_0yVK7ie0ZS4_RWIqrMZjupamFE9f1nYRlUGOwyLvklG24xPLOkT6BYfjK_E2JU-KtYCJ9WQAEVZSDx4oBayMU57wxJJbDzdBvoIH2M9XgP85b2ZLhrf9jLtcn5AVksfdebwnQ8SGKL_QuCzmq18lDpFE321lTPGQCmSOGoXPihGhmMPqJdjHSlAHnQavl8YeaejNeAr-avCGSBzbwkjJlocBcJ7M" alt="업로드된 전신 사진 미리보기" class="absolute inset-0 w-full h-full object-cover object-top">
+          <div class="relative z-10 w-full bg-dark-surface-container-lowest/95 rounded-md border border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0" aria-hidden="true">add_a_photo</span>
+              <span id="full-photo-name" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">샘플_전신_사진.jpg</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary shrink-0">파일 선택</span>
+          </div>
+          <input id="full-photo-input" type="file" accept="image/*" class="sr-only">
+        </label>
+
+        <!-- Photo Guidelines -->
+        <div class="bg-dark-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">정확한 AI 분석을 위한 촬영 팁</span>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li class="flex items-center gap-gutter-sm text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">accessibility_new</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">머리부터 발끝까지 정면으로 나온 전신 사진</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">wb_sunny</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">어깨와 허리선이 보이는 밝은 실내 조명</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">checkroom</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">두꺼운 외투 대신 단정한 일상복 착용 권장</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right Column (7 cols): Body Specs, Fit Preferences & Submit -->
+      <section aria-label="신체 스펙 및 스타일 선호 입력" class="lg:col-span-7 bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Step 2: Height & Weight -->
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">02. BODY MEASUREMENTS</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- COMPONENT: input-field-icon (Height) -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">키 (cm)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">straighten</span>
+                <input id="spec-height" type="number" inputmode="numeric" min="140" max="210" value="174" required aria-describedby="spec-height-hint" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary tabular-nums">
+              </div>
+              <span id="spec-height-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">140–210 cm 범위 입력</span>
+            </label>
+
+            <!-- COMPONENT: input-field-icon (Weight) -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">몸무게 (kg)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">monitor_weight</span>
+                <input id="spec-weight" type="number" inputmode="numeric" min="35" max="140" value="66" required aria-describedby="spec-weight-hint" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary tabular-nums">
+              </div>
+              <span id="spec-weight-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">체형 비율 계산에만 사용됩니다</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Fit & Gender Base -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">03. FIT &amp; SILHOUETTE</h2>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">상품 추천 기준</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="상품 추천 기준 선택">
+              <button type="button" data-group="gender" data-value="남성복 기준" aria-pressed="true" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">남성복 기준</span>
+              </button>
+              <button type="button" data-group="gender" data-value="여성복 기준" aria-pressed="false" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">여성복 기준</span>
+              </button>
+              <button type="button" data-group="gender" data-value="유니섹스" aria-pressed="false" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">유니섹스</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">선호 실루엣</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="선호 실루엣 선택">
+              <button type="button" data-group="fit" data-value="슬림 핏" aria-pressed="false" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">슬림 핏</span>
+              </button>
+              <button type="button" data-group="fit" data-value="스탠다드 핏" aria-pressed="true" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">스탠다드 핏</span>
+              </button>
+              <button type="button" data-group="fit" data-value="릴랙스 오버핏" aria-pressed="false" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">릴랙스 오버핏</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">체형 보완 포인트 (중복 선택 가능)</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="체형 보완 포인트 선택">
+              <button type="button" aria-pressed="true" class="multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">다리 비율 강조</span>
+              </button>
+              <button type="button" aria-pressed="false" class="multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">어깨 라인 보완</span>
+              </button>
+              <button type="button" aria-pressed="false" class="multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">상체 슬림 연출</span>
+              </button>
+              <button type="button" aria-pressed="false" class="multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">하체 여유 핏</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Budget & Submit -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">연관 상품 희망 예산대 (1착 기준)</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="예산대 선택">
+              <button type="button" data-group="budget" data-value="20만원 이하" aria-pressed="false" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">20만원 이하</span>
+              </button>
+              <button type="button" data-group="budget" data-value="20–50만원대" aria-pressed="true" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">20–50만원대</span>
+              </button>
+              <button type="button" data-group="budget" data-value="50만원 이상" aria-pressed="false" class="group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">50만원 이상</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">lock</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">사진은 암호화 처리되며 분석 직후 자동 삭제됩니다</span>
+            </div>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">START AI STYLING</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </form>
+  </main>
+
+  <!-- Toast feedback -->
+  <div id="input-toast" role="status" aria-live="polite" class="hidden fixed top-20 right-6 z-40 bg-dark-inverse-surface text-dark-inverse-on-surface px-gutter-lg py-gutter-md rounded-full flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="input-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">신체 정보가 반영되었습니다.</span>
+  </div>
+
+  <!-- Minimal Editorial Footer (Shell Parity) -->
+  <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-baseline gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">FITTER</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">AI 퍼스널 스타일리스트 스튜디오</span>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+        © 2026 FITTER Studio. 체형 기반 AI 코디 큐레이션.
+      </p>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="d5823b20be13821e===../../images/sample_user_portrait.jpg">
+    (function () {
+      const form = document.getElementById('body-input-form');
+      const heightEl = document.getElementById('spec-height');
+      const weightEl = document.getElementById('spec-weight');
+      const summaryPill = document.getElementById('spec-summary-pill');
+      const photoInput = document.getElementById('full-photo-input');
+      const photoPreview = document.getElementById('full-photo-preview');
+      const photoName = document.getElementById('full-photo-name');
+      const resetPhotoBtn = document.getElementById('btn-reset-photo');
+      const loadSampleBtn = document.getElementById('btn-load-sample');
+      const toast = document.getElementById('input-toast');
+      const toastText = document.getElementById('input-toast-text');
+
+      let selectedFit = '스탠다드 핏';
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function updateSummary() {
+        const h = parseInt(heightEl.value, 10) || 174;
+        const w = parseInt(weightEl.value, 10) || 66;
+        summaryPill.textContent = `${h} cm · ${w} kg · ${selectedFit}`;
+      }
+
+      heightEl.addEventListener('input', updateSummary);
+      weightEl.addEventListener('input', updateSummary);
+
+      document.querySelectorAll('.group-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const grp = btn.getAttribute('data-group');
+          document.querySelectorAll(`.group-chip[data-group="${grp}"]`).forEach((sibling) => {
+            const active = sibling === btn;
+            sibling.setAttribute('aria-pressed', active ? 'true' : 'false');
+            sibling.className = active
+              ? 'group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change'
+              : 'group-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+          if (grp === 'fit') {
+            selectedFit = btn.getAttribute('data-value') || '스탠다드 핏';
+            updateSummary();
+          }
+        });
+      });
+
+      document.querySelectorAll('.multi-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isPressed = btn.getAttribute('aria-pressed') === 'true';
+          const next = !isPressed;
+          btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          btn.className = next
+            ? 'multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container transition-colors duration-state-change ease-state-change'
+            : 'multi-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change';
+        });
+      });
+
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        photoName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (ev.target && ev.target.result) {
+            photoPreview.src = ev.target.result;
+          }
+        };
+        reader.readAsDataURL(file);
+        showToast('전신 사진이 업로드되었습니다.');
+      });
+
+      resetPhotoBtn.addEventListener('click', () => {
+        photoPreview.src = 'https://lh3.googleusercontent.com/aida/ALJJyrADn2xAXmpki-70nrjwX_ylmvd3kxd6A9c_0yVK7ie0ZS4_RWIqrMZjupamFE9f1nYRlUGOwyLvklG24xPLOkT6BYfjK_E2JU-KtYCJ9WQAEVZSDx4oBayMU57wxJJbDzdBvoIH2M9XgP85b2ZLhrf9jLtcn5AVksfdebwnQ8SGKL_QuCzmq18lDpFE321lTPGQCmSOGoXPihGhmMPqJdjHSlAHnQavl8YeaejNeAr-avCGSBzbwkjJlocBcJ7M';
+        photoName.textContent = '샘플_전신_사진.jpg';
+        showToast('기본 샘플 사진으로 복원했습니다.');
+      });
+
+      loadSampleBtn.addEventListener('click', () => {
+        heightEl.value = '166';
+        weightEl.value = '54';
+        updateSummary();
+        showToast('샘플 체형 (166 cm · 54 kg)을 불러왔습니다.');
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        updateSummary();
+        showToast('체형 분석을 시작합니다. 추천 결과로 이동할 수 있습니다.');
+      });
+    })();
+  </script>
+
+
+</body></html>
