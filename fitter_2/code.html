@@ -165,21 +165,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Top Editorial Navigation (Shell Parity) -->
   <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-      <a href="../landing-studio/LandingStudio.html" class="flex items-baseline gap-gutter-sm">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+      <a href="../fitter_ai_1/code.html" class="flex items-baseline gap-gutter-sm">
         <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">FITTER</span>
         <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">AI STYLIST</span>
       </a>
 
       <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-gutter-xl">
-        <a href="../body-spec-input/BodySpecInput.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">AI STUDIO</a>
-        <a href="../recommendation-results/RecommendationResults.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">CURATED LOOKS</a>
+        <a href="../fitter_1/code.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">AI STUDIO</a>
+        <a href="../fitter_ai_2/code.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">CURATED LOOKS</a>
         <a href="#stylebook-main" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary transition-colors duration-state-change ease-state-change">STYLEBOOK</a>
       </nav>
 
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
         <button id="btn-sample-profile" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
           <span data-design-text-token="label-sm" class="font-label text-label-sm">샘플 체형 불러오기</span>
+        </button>
+        <button id="btn-reset-stylebook" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">상태 초기화</span>
         </button>
       </div>
     </div>
@@ -196,7 +199,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </h1>
       </div>
 
-      <a href="../body-spec-input/BodySpecInput.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change w-fit">
+      <a href="../fitter_1/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change w-fit">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
         <span data-design-text-token="label-lg" class="font-label text-label-lg">NEW AI FITTING</span>
       </a>
@@ -248,7 +251,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
-          <a href="../body-spec-input/BodySpecInput.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <a href="../fitter_1/code.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">체형·사진 수정</span>
           </a>
@@ -258,8 +261,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Right: Saved Looks & Saved Items Tabs (8 cols) -->
       <section aria-label="저장된 스타일 목록" class="lg:col-span-8 flex flex-col gap-gutter-lg">
 
+        <div id="look-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="저장 코디 필터">
+          <button type="button" data-look-filter="전체" aria-pressed="true" class="look-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">전체</button>
+          <button type="button" data-look-filter="오피스" aria-pressed="false" class="look-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">오피스</button>
+          <button type="button" data-look-filter="데일리" aria-pressed="false" class="look-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">데일리</button>
+          <button type="button" data-look-filter="주말" aria-pressed="false" class="look-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">주말</button>
+        </div>
+
         <!-- Tab Controls -->
-        <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md" role="tablist" aria-label="스타일북 카테고리">
+        <div class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md" role="tablist" aria-label="스타일북 카테고리">
           <button type="button" role="tab" aria-selected="true" data-tab="looks" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg">SAVED LOOKS (3)</span>
           </button>
@@ -285,7 +295,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
               <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">653,000원</span>
-              <a href="../recommendation-results/RecommendationResults.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+              <a href="../fitter_ai_2/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">VIEW LOOK</span>
               </a>
             </footer>
@@ -305,7 +315,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
               <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">424,000원</span>
-              <a href="../recommendation-results/RecommendationResults.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+              <a href="../fitter_ai_2/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">VIEW LOOK</span>
               </a>
             </footer>
@@ -325,7 +335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
               <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">486,000원</span>
-              <a href="../recommendation-results/RecommendationResults.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+              <a href="../fitter_ai_2/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">VIEW LOOK</span>
               </a>
             </footer>
@@ -336,73 +346,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Tab Panel 2: Saved Items (hidden by default) -->
         <div id="panel-items" role="tabpanel" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
 
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <article data-product-id="balmacaan-coat" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full cursor-pointer bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-sm">
               <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSt9QI1xdOkiKyTi5nBuaGZCbt5nNxe-7lIqeURmrxqZcarynoGffUCWZrItemhJ9tjXih_b0romTLB3wTRCVOn6A9W36W4RP44gtctJ_Syw7COmocGCbNq1q0gj14_eITG8eQOD6mhn7mx-1Jfsidviv3axrW7LTGZph37pEXTtgpv8QqJSW8Z_ppIYfB2dlyUCBUkZR6yAxjcauPGtLTq61aAvPkiR4u_Jq0_weobj4vgG98gok02kQJcA" alt="울 블렌드 싱글 발마칸 코트" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSt9QI1xdOkiKyTi5nBuaGZCbt5nNxe-7lIqeURmrxqZcarynoGffUCWZrItemhJ9tjXih_b0romTLB3wTRCVOn6A9W36W4RP44gtctJ_Syw7COmocGCbNq1q0gj14_eITG8eQOD6mhn7mx-1Jfsidviv3axrW7LTGZph37pEXTtgpv8QqJSW8Z_ppIYfB2dlyUCBUkZR6yAxjcauPGtLTq61aAvPkiR4u_Jq0_weobj4vgG98gok02kQJcA" alt="" class="w-full h-full object-cover">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">OUTER · LEBELLE</span>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">울 블렌드 싱글 발마칸 코트</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">카테고리</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">상품명</h3>
               </header>
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">248,000원 · M</span>
-              <button type="button" data-item="울 블렌드 싱글 발마칸 코트" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">가격 정보</span>
+              <button type="button" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">SHOP NOW</span>
               </button>
             </footer>
           </article>
 
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <article data-product-id="merino-knit" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full cursor-pointer bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-sm">
               <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8ecNjeh6f2Pbxyhh83cT551_xQritaUTvQT05UWGyZpmlbSA2UcILFtiXlVZg1rzl_v_oDqxAH3PruGtMSsUOFq8uPHYNrAv-twgSLZPw75ZP35tPr6R7oWKTzYpP_z4CjgYajTHiK0nA7Z6pkIPlH5I4Loa6tXwy88mrOBjgQ9NeWXOnwziR7qgFJdJEEItur5-HFJchPDJz_jrEA1Gcj0kchFLo36rn8fKoTGp9hnEU8glcK38WMaI" alt="파인 메리노 크루넥 니트" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8ecNjeh6f2Pbxyhh83cT551_xQritaUTvQT05UWGyZpmlbSA2UcILFtiXlVZg1rzl_v_oDqxAH3PruGtMSsUOFq8uPHYNrAv-twgSLZPw75ZP35tPr6R7oWKTzYpP_z4CjgYajTHiK0nA7Z6pkIPlH5I4Loa6tXwy88mrOBjgQ9NeWXOnwziR7qgFJdJEEItur5-HFJchPDJz_jrEA1Gcj0kchFLo36rn8fKoTGp9hnEU8glcK38WMaI" alt="" class="w-full h-full object-cover">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">TOP · ATELIER K</span>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">파인 메리노 크루넥 니트</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">카테고리</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">상품명</h3>
               </header>
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">109,000원 · M</span>
-              <button type="button" data-item="파인 메리노 크루넥 니트" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">가격 정보</span>
+              <button type="button" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">SHOP NOW</span>
               </button>
             </footer>
           </article>
 
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <article data-product-id="wool-trousers" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full cursor-pointer bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-sm">
               <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFMXIk0hTSANeUvKxnz0HjNKUGIDUj3pALMq2eU3fHb2UAab9TtQ_32E3FH5huEuyfcNblYWssI6lMg3PqoFFTpXz_UVnrIBTbFldy94PJWwh6FhXGJX8ZQr_fYiy8QYYlfan2oHnDL-OIJEsmZ9R0PrMrielqis6L6LB4lhQeFUqAmaxQdEIvSoZFSl0_9HZoGn7YMz6WTX4dU7fBHnrQgTGCCCv9DtjByP4h8HQJYFuY3d5S5vo-8VXfMQ" alt="차콜 울 원턱 와이드 슬랙스" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFMXIk0hTSANeUvKxnz0HjNKUGIDUj3pALMq2eU3fHb2UAab9TtQ_32E3FH5huEuyfcNblYWssI6lMg3PqoFFTpXz_UVnrIBTbFldy94PJWwh6FhXGJX8ZQr_fYiy8QYYlfan2oHnDL-OIJEsmZ9R0PrMrielqis6L6LB4lhQeFUqAmaxQdEIvSoZFSl0_9HZoGn7YMz6WTX4dU7fBHnrQgTGCCCv9DtjByP4h8HQJYFuY3d5S5vo-8VXfMQ" alt="" class="w-full h-full object-cover">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">BOTTOM · MONOFORM</span>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">차콜 울 원턱 와이드 슬랙스</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">카테고리</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">상품명</h3>
               </header>
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">128,000원 · 30</span>
-              <button type="button" data-item="차콜 울 원턱 와이드 슬랙스" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">가격 정보</span>
+              <button type="button" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">SHOP NOW</span>
               </button>
             </footer>
           </article>
 
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <article data-product-id="nike-air-force-1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full cursor-pointer bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-sm">
               <div class="w-full aspect-square rounded-md overflow-hidden bg-light-surface-container-low">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBlAUdNKPlZCrA3aOM1PeUmzePNrmrzxFJK5gVhnK8TR6pVnWNGPed0BnmV4Yl5dIoWMlhe2iG_gFZBUsyDjAFERDq8XdCPdsZ6SqXmLrKuIpKCwA_CQiuEJ8t6bbpFKieX5mWY_u9oZCv6rnUBw4E2doHt9OqFlk39gGvZdzka-qqlAG6rVUa-R650qQfprvSH5Ab_lZi-ixu9tpLskaeGpJNb3ox6f3Ct1tzY_qB_pAJ5e3-kc8WsYThAOOD" alt="에스프레소 카프스킨 로퍼" class="w-full h-full object-cover">
+                <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b7d9211c-26e7-431a-ac24-b0540fb3c00f/AIR+FORCE+1+%2707.png" alt="Nike Air Force 1 '07 Men's Shoes - White/White" class="w-full h-full object-cover">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">SHOES · VERO CRAFT</span>
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">에스프레소 카프스킨 로퍼</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">카테고리</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">상품명</h3>
               </header>
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">168,000원 · 265</span>
-              <button type="button" data-item="에스프레소 카프스킨 로퍼" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">가격 정보</span>
+              <button type="button" class="buy-link-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">SHOP NOW</span>
               </button>
             </footer>
@@ -413,6 +423,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </div>
   </main>
+
+  <dialog id="stylebook-detail-dialog" aria-labelledby="stylebook-detail-title" class="w-[min(92vw,34rem)] max-h-[90vh] overflow-y-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl text-light-on-surface shadow-xl backdrop:bg-light-on-surface/40">
+    <div class="flex items-start justify-between gap-gutter-md">
+      <div>
+        <p id="stylebook-detail-kicker" class="font-label text-label-sm text-light-primary"></p>
+        <h2 id="stylebook-detail-title" class="mt-gutter-xs font-headline text-headline-md"></h2>
+      </div>
+      <button id="stylebook-detail-close" type="button" aria-label="상세 정보 닫기" class="shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container-low">닫기</button>
+    </div>
+    <img id="stylebook-detail-image" class="mt-gutter-md hidden max-h-72 w-full rounded-md object-cover object-top" alt="">
+    <p id="stylebook-detail-match" class="mt-gutter-md inline-flex rounded-full bg-light-surface-container-low px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-surface"></p>
+    <p id="stylebook-detail-description" class="mt-gutter-md font-body text-body-md text-light-on-surface-variant"></p>
+    <div id="stylebook-detail-look-info" class="mt-gutter-md flex flex-col gap-gutter-sm">
+      <p id="stylebook-detail-body-point" class="rounded-md bg-light-surface-container-low p-gutter-md font-label text-label-sm text-light-on-surface"></p>
+      <p id="stylebook-detail-styling" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <p id="stylebook-detail-items" class="rounded-md bg-light-surface-container-low p-gutter-md font-label text-label-sm text-light-on-surface"></p>
+    </div>
+      <p id="stylebook-detail-size" class="mt-gutter-md rounded-md bg-light-surface-container-low p-gutter-md font-label text-label-sm text-light-on-surface"></p>
+    <p id="stylebook-detail-price" class="mt-gutter-md rounded-md bg-light-surface-container-low p-gutter-md font-mono text-mono-md text-light-on-surface"></p>
+      <p id="stylebook-detail-store-note" class="mt-gutter-sm font-label text-label-sm text-light-on-surface-variant"></p>
+    <a id="stylebook-detail-link" href="../fitter_ai_2/code.html" class="mt-gutter-md inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-primary hover:bg-light-primary-container">추천 페이지 보기 ↗</a>
+  </dialog>
 
   <!-- Toast feedback -->
   <div id="stylebook-toast" role="status" aria-live="polite" class="hidden fixed top-20 right-6 z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-full flex items-center gap-gutter-sm">
@@ -435,77 +467,541 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
       const panelLooks = document.getElementById('panel-looks');
       const panelItems = document.getElementById('panel-items');
-      const profileBtns = document.querySelectorAll('.profile-switch-btn');
+      const profileBtns = document.querySelectorAll('.profile-switch-btn[data-profile]');
       const profileName = document.getElementById('profile-name');
       const profileMetrics = document.getElementById('profile-metrics');
       const profileFit = document.getElementById('profile-fit');
       const toast = document.getElementById('stylebook-toast');
       const toastText = document.getElementById('stylebook-toast-text');
+      const sampleProfileButton = document.getElementById('btn-sample-profile');
+      const resetButton = document.getElementById('btn-reset-stylebook');
+      const detailDialog = document.getElementById('stylebook-detail-dialog');
+      const detailCloseButton = document.getElementById('stylebook-detail-close');
+      const detailKicker = document.getElementById('stylebook-detail-kicker');
+      const detailTitle = document.getElementById('stylebook-detail-title');
+      const detailImage = document.getElementById('stylebook-detail-image');
+      const detailMatch = document.getElementById('stylebook-detail-match');
+      const detailDescription = document.getElementById('stylebook-detail-description');
+      const detailLookInfo = document.getElementById('stylebook-detail-look-info');
+      const detailBodyPoint = document.getElementById('stylebook-detail-body-point');
+      const detailStyling = document.getElementById('stylebook-detail-styling');
+      const detailItems = document.getElementById('stylebook-detail-items');
+      const detailSize = document.getElementById('stylebook-detail-size');
+      const detailPrice = document.getElementById('stylebook-detail-price');
+      const detailStoreNote = document.getElementById('stylebook-detail-store-note');
+      const detailLink = document.getElementById('stylebook-detail-link');
+      const filterButtons = document.querySelectorAll('.look-filter-chip[data-look-filter]');
+      const storageKey = 'fitter-stylebook-state';
+      const profiles = {
+        default: { name: '김민준님 기본 프로필', height: 174, weight: 66, fit: '스탠다드 핏', goal: '다리 비율 강조', budget: '20–50만원대', lookMatches: [96, 94, 92] },
+        slim: { name: '김민준님 슬림 오피스', height: 174, weight: 62, fit: '슬림 핏', goal: '상체 슬림 연출', budget: '20–50만원대', lookMatches: [92, 97, 88] }
+      };
+      // 공개 상품 상세 URL만 입력하고, 주소가 없으면 url을 빈 문자열로 둡니다.
+      const products = [
+        {
+          id: 'balmacaan-coat',
+          name: '울 블렌드 싱글 발마칸 코트',
+          price: 248000,
+          currency: 'KRW',
+          url: '',
+          category: 'OUTER',
+          brand: 'LEBELLE',
+          size: 'M',
+          fit: 'M 사이즈 · 여유 있는 레귤러 핏',
+          description: '울 혼방 소재의 싱글 발마칸 코트입니다. 어깨선을 부드럽게 감싸고 두꺼운 이너와도 편하게 레이어드할 수 있어요.'
+        },
+        {
+          id: 'merino-knit',
+          name: '파인 메리노 크루넥 니트',
+          price: 109000,
+          currency: 'KRW',
+          url: '',
+          category: 'TOP',
+          brand: 'ATELIER K',
+          size: 'M',
+          fit: 'M 사이즈 · 표준 핏',
+          description: '파인 메리노 소재의 크루넥 니트입니다. 단독 착용은 물론 셔츠 위에 겹쳐 입기에도 좋은 기본 아이템이에요.'
+        },
+        {
+          id: 'wool-trousers',
+          name: '차콜 울 원턱 와이드 슬랙스',
+          price: 128000,
+          currency: 'KRW',
+          url: '',
+          category: 'BOTTOM',
+          brand: 'MONOFORM',
+          size: '30',
+          fit: '30 사이즈 · 와이드 핏',
+          description: '차콜 컬러의 울 원턱 와이드 슬랙스입니다. 여유 있는 허벅지와 깔끔하게 떨어지는 주름선이 특징이에요.'
+        },
+        {
+          id: 'nike-air-force-1',
+          name: "Nike Air Force 1 '07",
+          price: 115,
+          currency: 'USD',
+          url: 'https://www.nike.com/t/air-force-1-07-mens-shoes-DZejrQoC/CW2288-111',
+          category: 'SHOES',
+          brand: 'NIKE',
+          size: 'US 사이즈 선택',
+          fit: '사이즈별 재고는 판매 페이지에서 확인해 주세요.',
+          description: "Nike Air Force 1 '07 남성용 신발입니다. 상품 옵션과 재고는 Nike 판매 페이지에서 확인해 주세요.",
+          image: 'https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b7d9211c-26e7-431a-ac24-b0540fb3c00f/AIR+FORCE+1+%2707.png'
+        }
+      ];
+      const lookDetails = {
+        '샌드 발마칸 오피스 룩': {
+          bodyPoint: '체형 포인트: 어깨선을 정돈하고 무릎 아래로 이어지는 코트 라인으로 세로 비율을 살려요.',
+          styling: '스타일링 설명: 샌드 톤 발마칸 코트를 중심으로 차분한 오피스 무드를 완성합니다. 이너와 하의를 유사한 명도로 맞추면 코트의 긴 실루엣이 자연스럽게 이어져요.',
+          items: '아이템 구성: 샌드 발마칸 코트 · 니트 이너 · 테이퍼드 슬랙스 · 가죽 로퍼'
+        },
+        '인디고 오버셔츠 데일리 룩': {
+          bodyPoint: '체형 포인트: 상체는 오버셔츠로 여유를 주고 스트레이트 하의로 전체 균형을 맞춰요.',
+          styling: '스타일링 설명: 인디고와 뉴트럴 컬러를 조합해 활용도 높은 데일리 룩을 연출합니다. 셔츠 앞부분을 살짝 넣어 허리선을 드러내면 비율이 또렷해져요.',
+          items: '아이템 구성: 인디고 오버셔츠 · 베이직 티셔츠 · 스트레이트 데님 · 미니멀 스니커즈'
+        },
+        '에스프레소 가디건 위켄드 룩': {
+          bodyPoint: '체형 포인트: 부드러운 상의 볼륨과 정돈된 하의 라인으로 편안한 균형을 만들어요.',
+          styling: '스타일링 설명: 에스프레소 브라운 계열을 중심으로 주말에 어울리는 따뜻한 톤을 구성합니다. 이너는 밝은 색으로 선택해 얼굴 주변을 가볍게 밝혀보세요.',
+          items: '아이템 구성: 에스프레소 가디건 · 라이트 톤 이너 · 여유 있는 팬츠 · 스웨이드 로퍼'
+        }
+      };
+      const state = { profile: 'default', tab: 'looks', filter: '전체', selectedDetail: null };
+      let toastTimer;
+      let noResultsElement;
 
       function showToast(msg) {
+        if (!toast || !toastText) return;
         toastText.textContent = msg;
         toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 2400);
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.add('hidden'), 2400);
       }
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-tab');
-          tabBtns.forEach((b) => {
-            const active = b === btn;
-            b.setAttribute('aria-selected', active ? 'true' : 'false');
-            b.className = active
-              ? 'tab-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change'
-              : 'tab-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
-          });
-          if (target === 'looks') {
-            panelLooks.classList.remove('hidden');
-            panelItems.classList.add('hidden');
-          } else {
-            panelItems.classList.remove('hidden');
-            panelLooks.classList.add('hidden');
+      const productsById = new Map(products.map((product) => [product.id, product]));
+
+      function formatProductPrice(product) {
+        if (!product || !Number.isFinite(product.price)) return '가격 정보 확인 필요';
+        return product.currency === 'USD'
+          ? `$${new Intl.NumberFormat('en-US').format(product.price)}`
+          : `${new Intl.NumberFormat('ko-KR').format(product.price)}원`;
+      }
+
+      function getSafeShopUrl(product) {
+        if (!product || typeof product.url !== 'string' || !product.url.trim()) return null;
+        try {
+          const url = new URL(product.url);
+          const hostname = url.hostname.toLowerCase();
+          const loginRoute = /(?:^|[/.?&=_-])(login|log-in|signin|sign-in|auth|oauth|account|accounts)(?:$|[/.?&=_-])/i.test(`${url.pathname}${url.search}`);
+          if (
+            url.protocol !== 'https:' ||
+            url.origin === window.location.origin ||
+            url.username ||
+            url.password ||
+            /(^|\.)naver\./i.test(hostname) ||
+            /^(login|signin|auth|account|accounts)\./i.test(hostname) ||
+            loginRoute
+          ) return null;
+          return url.href;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function openShopProduct(product) {
+        const url = getSafeShopUrl(product);
+        if (!url) {
+          showToast('이 상품의 외부 판매처 링크가 아직 등록되지 않았습니다.');
+          return;
+        }
+        try {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        } catch (error) {
+          showToast('판매처 페이지를 열지 못했습니다. 링크를 확인해 주세요.');
+        }
+      }
+
+      function renderWishlistProducts() {
+        if (!panelItems) return;
+        panelItems.querySelectorAll(':scope > article[data-product-id]').forEach((card) => {
+          const product = productsById.get(card.dataset.productId);
+          if (!product) return;
+          const category = card.querySelector('header span');
+          const title = card.querySelector('h3');
+          const price = card.querySelector('footer > span');
+          const image = card.querySelector('img');
+          const footer = card.querySelector('footer');
+          const shopButton = footer?.querySelector('.buy-link-btn');
+          if (category) category.textContent = `${product.category} · ${product.brand}`;
+          if (title) title.textContent = product.name;
+          if (price) price.textContent = `${formatProductPrice(product)} · ${product.size}`;
+          if (shopButton) shopButton.setAttribute('aria-label', `${product.name} 판매처에서 보기`);
+          if (image) {
+            image.alt = product.name;
+            if (product.image) image.src = product.image;
+          }
+          if (footer && !footer.querySelector('.item-detail-btn')) {
+            footer.classList.add('flex-wrap', 'gap-gutter-sm');
+            const detailButton = document.createElement('button');
+            detailButton.type = 'button';
+            detailButton.className = 'item-detail-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant text-light-primary hover:bg-light-surface-container';
+            detailButton.textContent = '상세 보기';
+            detailButton.setAttribute('aria-label', `${product.name} 상세 정보 보기`);
+            if (shopButton) footer.insertBefore(detailButton, shopButton);
+            else footer.append(detailButton);
           }
         });
-      });
+      }
 
-      profileBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = btn.getAttribute('data-profile');
-          profileBtns.forEach((b) => {
-            const active = b === btn;
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-            const icon = b.querySelector('.material-symbols-outlined');
-            if (active) {
-              b.className = 'profile-switch-btn w-full text-left px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary flex items-center justify-between transition-colors duration-state-change ease-state-change';
-              if (icon) icon.classList.remove('opacity-0');
-            } else {
-              b.className = 'profile-switch-btn w-full text-left px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container flex items-center justify-between transition-colors duration-state-change ease-state-change';
-              if (icon) icon.classList.add('opacity-0');
+      function saveState() {
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch (error) {
+          showToast('브라우저에 스타일북 상태를 저장하지 못했습니다.');
+        }
+      }
+
+      function setChipState(button, active) {
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('bg-light-primary', active);
+        button.classList.toggle('text-light-on-primary', active);
+        button.classList.toggle('bg-light-surface-container-lowest', !active);
+        button.classList.toggle('border', !active);
+        button.classList.toggle('border-light-outline-variant', !active);
+        button.classList.toggle('text-light-on-surface', !active);
+        button.classList.toggle('hover:bg-light-surface-container-low', !active);
+      }
+
+      function updateTabCounts() {
+        const lookCount = panelLooks
+          ? panelLooks.querySelectorAll(':scope > article:not(.hidden)').length
+          : 0;
+        const itemCount = panelItems
+          ? panelItems.querySelectorAll(':scope > article').length
+          : 0;
+        const lookLabel = document.querySelector('.tab-btn[data-tab="looks"] [data-design-text-token="label-lg"]');
+        const itemLabel = document.querySelector('.tab-btn[data-tab="items"] [data-design-text-token="label-lg"]');
+        if (lookLabel) lookLabel.textContent = `SAVED LOOKS (${lookCount})`;
+        if (itemLabel) itemLabel.textContent = `WISHLIST (${itemCount})`;
+      }
+
+      function setTab(target, persist = true) {
+        if (target !== 'looks' && target !== 'items') return;
+        state.tab = target;
+        tabBtns.forEach((button) => {
+          const active = button.dataset.tab === target;
+          button.setAttribute('aria-selected', String(active));
+          button.classList.toggle('bg-light-primary', active);
+          button.classList.toggle('text-light-on-primary', active);
+          button.classList.toggle('bg-light-surface-container-lowest', !active);
+          button.classList.toggle('border', !active);
+          button.classList.toggle('border-light-outline-variant', !active);
+          button.classList.toggle('text-light-on-surface', !active);
+          button.classList.toggle('hover:bg-light-surface-container-low', !active);
+        });
+        if (panelLooks) panelLooks.classList.toggle('hidden', target !== 'looks');
+        if (panelItems) panelItems.classList.toggle('hidden', target !== 'items');
+        const filterGroup = document.getElementById('look-filters');
+        if (filterGroup) filterGroup.classList.toggle('hidden', target !== 'looks');
+        updateTabCounts();
+        if (persist) saveState();
+      }
+
+      function applyProfile(profileId, persist = true, notify = false) {
+        const profile = profiles[profileId];
+        if (!profile) return;
+        state.profile = profileId;
+        if (profileName) profileName.textContent = profile.name;
+        if (profileMetrics) profileMetrics.textContent = `${profile.height} cm · ${profile.weight} kg`;
+        if (profileFit) profileFit.textContent = profile.fit;
+        profileBtns.forEach((button) => {
+          const active = button.dataset.profile === profileId;
+          button.setAttribute('aria-pressed', String(active));
+          button.classList.toggle('bg-light-primary', active);
+          button.classList.toggle('text-light-on-primary', active);
+          button.classList.toggle('bg-light-surface-container-low', !active);
+          button.classList.toggle('text-light-on-surface', !active);
+          button.classList.toggle('hover:bg-light-surface-container', !active);
+          const icon = button.querySelector('.material-symbols-outlined');
+          if (icon) icon.classList.toggle('opacity-0', !active);
+        });
+        const profileDetails = document.querySelectorAll('aside[aria-label="내 체형 프로필"] .bg-light-surface-container-low > div');
+        profileDetails.forEach((row) => {
+          const label = row.firstElementChild;
+          const value = row.lastElementChild;
+          if (!label || !value) return;
+          if (label.textContent.trim() === '체형 보완 포인트') value.textContent = profile.goal;
+          if (label.textContent.trim() === '희망 예산대') value.textContent = profile.budget;
+        });
+        if (panelLooks) {
+          const matches = Array.isArray(profile.lookMatches) ? profile.lookMatches : [];
+          const cards = Array.from(panelLooks.querySelectorAll(':scope > article'));
+          cards.forEach((card, index) => {
+            if (card.dataset.stylebookIndex === undefined) card.dataset.stylebookIndex = String(index);
+            const matchBadge = card.querySelector('.relative > span');
+            const match = matches[Number(card.dataset.stylebookIndex)];
+            if (matchBadge && typeof match === 'number') {
+              matchBadge.textContent = `${match}% 매칭`;
+              card.dataset.matchRate = String(match);
+            } else if (card.dataset.matchRate === undefined) {
+              card.dataset.matchRate = '0';
             }
           });
-          if (p === 'slim') {
-            profileName.textContent = '김민준님 슬림 오피스';
-            profileMetrics.textContent = '174 cm · 62 kg';
-            profileFit.textContent = '슬림 핏';
-            showToast('슬림 오피스 프로필로 전환되었습니다.');
-          } else {
-            profileName.textContent = '김민준님 기본 프로필';
-            profileMetrics.textContent = '174 cm · 66 kg';
-            profileFit.textContent = '스탠다드 핏';
-            showToast('기본 프로필로 전환되었습니다.');
+          cards.sort((left, right) => Number(right.dataset.matchRate || 0) - Number(left.dataset.matchRate || 0));
+          cards.forEach((card) => panelLooks.append(card));
+        }
+        if (persist) saveState();
+        if (notify) showToast(profileId === 'slim' ? '슬림 오피스 프로필로 전환되었습니다.' : '기본 프로필로 전환되었습니다.');
+      }
+
+      function updateLookFilter(filter, persist = true) {
+        state.filter = filter;
+        filterButtons.forEach((button) => setChipState(button, button.dataset.lookFilter === filter));
+        if (panelLooks) {
+          const cards = panelLooks.querySelectorAll(':scope > article');
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const category = card.querySelector('header span')?.textContent || '';
+            const matches = filter === '전체' || category.includes(filter);
+            card.classList.toggle('hidden', !matches);
+            if (matches) visibleCount += 1;
+          });
+          if (noResultsElement) noResultsElement.remove();
+          if (visibleCount === 0) {
+            noResultsElement = document.createElement('div');
+            noResultsElement.className = 'col-span-full flex flex-col items-center gap-gutter-sm rounded-md bg-light-surface-container-low p-gutter-lg text-center';
+            const message = document.createElement('p');
+            message.className = 'font-body text-body-md text-light-on-surface-variant';
+            message.textContent = '선택한 조건의 저장 코디가 없습니다.';
+            const resetFilter = document.createElement('button');
+            resetFilter.type = 'button';
+            resetFilter.className = 'rounded-full bg-light-primary px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-primary hover:bg-light-primary-container';
+            resetFilter.textContent = '전체 보기';
+            resetFilter.addEventListener('click', () => updateLookFilter('전체'));
+            noResultsElement.append(message, resetFilter);
+            panelLooks.append(noResultsElement);
           }
-        });
+        }
+        updateTabCounts();
+        if (persist) saveState();
+      }
+
+      function getCardDetails(card, kind) {
+        const product = kind === 'item' ? productsById.get(card.dataset.productId) : null;
+        const title = product?.name || card.querySelector('h3')?.textContent.trim() || '스타일 상세';
+        const category = product
+          ? `${product.category} · ${product.brand}`
+          : card.querySelector('header span')?.textContent.trim() || '저장한 코디';
+        const priceText = card.querySelector('footer span')?.textContent.trim() || '';
+        const priceMatch = priceText.match(/([\d,]+)\s*원/);
+        const priceAmount = priceMatch ? Number(priceMatch[1].replace(/,/g, '')) : null;
+        const size = priceText.split('·').slice(1).join('·').trim();
+        const image = card.querySelector('img');
+        const matchBadge = kind === 'look' ? card.querySelector('.relative > span') : null;
+        const matchValue = matchBadge?.textContent.match(/(\d+)\s*%/)?.[1];
+        const detail = product || (Object.prototype.hasOwnProperty.call(lookDetails, title) ? lookDetails[title] : null);
+        const lookDetail = detail || {
+          bodyPoint: '체형 포인트: 선택한 프로필의 실루엣과 편안한 착용감을 고려해 구성했어요.',
+          styling: '스타일링 설명: 컬러와 아이템의 균형을 맞춰 일상에서 활용하기 좋은 코디입니다.',
+          items: `아이템 구성: ${title}`
+        };
+        return {
+          id: `${kind}:${title}`,
+          title,
+          category,
+          price: product ? formatProductPrice(product) : Number.isFinite(priceAmount) ? `${new Intl.NumberFormat('ko-KR').format(priceAmount)}원` : priceText.split('·')[0].trim(),
+          size: kind === 'item' ? (product?.fit || (size ? `표시 사이즈: ${size}` : '사이즈 정보는 판매처에서 확인해 주세요.')) : '',
+          match: matchValue ? `${matchValue}% 매칭` : '',
+          image: image?.src || '',
+          imageAlt: image?.alt || title,
+          description: kind === 'look'
+            ? `${category.split('·')[0].trim()} 스타일로 저장한 코디입니다. 현재 프로필의 ${profiles[state.profile].fit} 기준을 참고해 구성했어요.`
+            : (detail?.description || `${category} 카테고리에 저장한 상품입니다. 보유한 코디와 함께 매치해 보세요.`),
+          bodyPoint: lookDetail.bodyPoint || '',
+          styling: lookDetail.styling || '',
+          items: lookDetail.items || '',
+          storeNote: kind === 'item'
+            ? getSafeShopUrl(product)
+              ? '상품 상세 및 최신 판매 정보는 연결된 판매처 페이지에서 확인해 주세요.'
+              : '외부 판매처 링크가 아직 등록되지 않았습니다.'
+            : '',
+          shopUrl: getSafeShopUrl(product),
+          kind
+        };
+      }
+
+      function openDetail(details) {
+        if (!detailDialog || !detailTitle || !detailDialog.isConnected || typeof detailDialog.showModal !== 'function') {
+          showToast(`${details.title} 상세 정보`);
+          return;
+        }
+        state.selectedDetail = details.id;
+        if (detailKicker) detailKicker.textContent = details.category;
+        detailTitle.textContent = details.title;
+        if (detailMatch) {
+          detailMatch.textContent = details.match;
+          detailMatch.classList.toggle('hidden', !details.match);
+        }
+        if (detailDescription) detailDescription.textContent = details.description;
+        if (detailLookInfo) detailLookInfo.classList.toggle('hidden', details.kind !== 'look');
+        if (detailBodyPoint) detailBodyPoint.textContent = details.bodyPoint;
+        if (detailStyling) detailStyling.textContent = details.styling;
+        if (detailItems) detailItems.textContent = details.items;
+        if (detailSize) {
+          detailSize.textContent = details.size;
+          detailSize.classList.toggle('hidden', details.kind !== 'item');
+        }
+        if (detailPrice) detailPrice.textContent = details.price;
+        if (detailStoreNote) {
+          detailStoreNote.textContent = details.storeNote;
+          detailStoreNote.classList.toggle('hidden', details.kind !== 'item');
+        }
+        if (detailImage) {
+          if (details.image) detailImage.src = details.image;
+          else detailImage.removeAttribute('src');
+          detailImage.alt = details.imageAlt;
+          detailImage.classList.toggle('hidden', !details.image);
+        }
+        if (detailLink) {
+          if (details.kind === 'item') {
+            detailLink.textContent = details.shopUrl ? 'SHOP NOW ↗' : '판매처 링크 준비 중';
+            detailLink.classList.toggle('hidden', !details.shopUrl);
+            if (details.shopUrl) {
+              detailLink.href = details.shopUrl;
+              detailLink.target = '_blank';
+              detailLink.rel = 'noopener noreferrer';
+              detailLink.setAttribute('aria-label', `${details.title} 판매처에서 보기 (새 탭)`);
+            } else {
+              detailLink.removeAttribute('href');
+              detailLink.removeAttribute('target');
+              detailLink.removeAttribute('rel');
+              detailLink.removeAttribute('aria-label');
+            }
+          } else {
+            detailLink.classList.remove('hidden');
+            detailLink.textContent = '추천 페이지 보기 ↗';
+            detailLink.href = '../fitter_ai_2/code.html';
+            detailLink.removeAttribute('target');
+            detailLink.removeAttribute('rel');
+            detailLink.removeAttribute('aria-label');
+          }
+        }
+        saveState();
+        if (!detailDialog.open) {
+          try {
+            detailDialog.showModal();
+          } catch (error) {
+            showToast('상세 정보를 열지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
+          }
+        }
+      }
+
+      function restoreState() {
+        try {
+          const saved = JSON.parse(window.localStorage.getItem(storageKey) || 'null');
+          if (!saved || typeof saved !== 'object') return;
+          const profileId = Object.prototype.hasOwnProperty.call(profiles, saved.profile) ? saved.profile : 'default';
+          const tab = saved.tab === 'items' ? 'items' : 'looks';
+          const filter = ['전체', '오피스', '데일리', '주말'].includes(saved.filter) ? saved.filter : '전체';
+          state.selectedDetail = typeof saved.selectedDetail === 'string' ? saved.selectedDetail : null;
+          applyProfile(profileId, false);
+          setTab(tab, false);
+          updateLookFilter(filter, false);
+        } catch (error) {
+          showToast('저장된 스타일북 정보를 읽지 못해 기본 상태로 표시합니다.');
+        }
+      }
+
+      tabBtns.forEach((button) => {
+        button.addEventListener('click', () => setTab(button.dataset.tab));
       });
 
-      document.querySelectorAll('.buy-link-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const name = btn.getAttribute('data-item') || '상품';
-          showToast(`'${name}' 제휴 스토어 페이지를 엽니다.`);
-        });
+      profileBtns.forEach((button) => {
+        button.addEventListener('click', () => applyProfile(button.dataset.profile, true, true));
       });
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => updateLookFilter(button.dataset.lookFilter));
+      });
+
+      if (panelLooks) {
+        panelLooks.addEventListener('click', (event) => {
+          const target = event.target;
+          const card = target?.closest?.('article');
+          if (!card || !panelLooks.contains(card)) return;
+          const link = target?.closest?.('a');
+          if (link) event.preventDefault();
+          openDetail(getCardDetails(card, 'look'));
+        });
+      }
+
+      if (panelItems) {
+        panelItems.addEventListener('click', (event) => {
+          const target = event.target;
+          const card = target?.closest?.('article');
+          if (!card || !panelItems.contains(card)) return;
+          const product = productsById.get(card.dataset.productId);
+          if (!product) return;
+          if (target?.closest?.('.buy-link-btn')) {
+            event.preventDefault();
+            event.stopPropagation();
+            openShopProduct(product);
+            return;
+          }
+          if (target?.closest?.('.item-detail-btn')) {
+            event.preventDefault();
+            event.stopPropagation();
+            openDetail(getCardDetails(card, 'item'));
+            return;
+          }
+          if (target?.closest?.('a, button')) return;
+          event.preventDefault();
+          event.stopPropagation();
+          openShopProduct(product);
+        });
+      }
+
+      if (detailDialog) {
+        if (detailCloseButton) {
+          detailCloseButton.addEventListener('click', () => {
+            if (detailDialog.open && typeof detailDialog.close === 'function') detailDialog.close();
+          });
+        }
+        detailDialog.addEventListener('click', (event) => {
+          if (event.target === detailDialog && detailDialog.open && typeof detailDialog.close === 'function') {
+            detailDialog.close();
+          }
+        });
+      }
+
+      if (sampleProfileButton) {
+        sampleProfileButton.addEventListener('click', () => {
+          applyProfile('default', true, false);
+          showToast('샘플 체형 (174 cm · 66 kg)을 불러왔습니다.');
+        });
+      }
+
+      if (resetButton) {
+        resetButton.addEventListener('click', () => {
+          try {
+            window.localStorage.removeItem(storageKey);
+          } catch (error) {
+            showToast('저장된 상태를 삭제하지 못했습니다.');
+          }
+          state.selectedDetail = null;
+          applyProfile('default', false);
+          setTab('looks', false);
+          updateLookFilter('전체', false);
+          if (detailDialog?.open && typeof detailDialog.close === 'function') detailDialog.close();
+          showToast('스타일북 상태를 초기화했습니다.');
+        });
+      }
+
+      renderWishlistProducts();
+      restoreState();
+      updateLookFilter(state.filter, false);
     })();
   </script>
 
